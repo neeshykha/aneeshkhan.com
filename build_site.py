@@ -4,7 +4,7 @@
 Public copy rules: no firm iApartments figures (volumes, headcount, internal tool counts), no coworker,
 customer, or vendor names. Contact is LinkedIn only. Push only on his yes.
 """
-import os, html
+import os, html, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LINKEDIN = "https://www.linkedin.com/in/aneesh-khan-1820b6b5/"
@@ -110,7 +110,7 @@ def page(title, desc, body, current, depth):
         links.append(f'<a href="{up}{href}"{cur}>{label}</a>')
     nav = (f'<nav class="site"><a class="me" href="{up or "./"}"><span class="mono">AK</span>Aneesh Khan</a>' + "".join(links)
            + f'<a href="{LINKEDIN}">LinkedIn ↗</a></nav>')
-    return f"""<!doctype html>
+    return external_new_tab(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
@@ -120,9 +120,17 @@ def page(title, desc, body, current, depth):
 <link rel="icon" href="{FAVICON}"><link rel="stylesheet" href="{up}style.css"></head>
 <body><div class="wrap">{nav}
 {body}
-<footer>Aneesh Khan · Atlanta · <a href="{LINKEDIN}">Message me on LinkedIn</a> · <a href="{HUB}">Open-source tools I've built</a></footer>
+<footer>Aneesh Khan · Atlanta · <a href="{LINKEDIN}">Message me on LinkedIn ↗</a> · <a href="{HUB}">Open-source tools I've built ↗</a></footer>
 </div></body></html>
-"""
+""")
+
+
+EXTERNAL = re.compile(r'<a ((?:class="[^"]*" )?)href="(https?://[^"]+)"')
+
+
+def external_new_tab(doc):
+    """Links that leave aneeshkhan.com open in a new tab; links between its own pages stay in the same tab."""
+    return EXTERNAL.sub(lambda m: f'<a {m.group(1)}href="{m.group(2)}" target="_blank" rel="noopener"', doc)
 
 
 def flow(boxes, note=""):
@@ -314,13 +322,13 @@ def home():
     body = f"""<p class="kicker">Tech Support and AI Ops Lead at iApartments · Atlanta · Ten years in support</p>
 <h1>{head}</h1>
 <p class="lede">iApartments makes smart-apartment technology: locks, thermostats, leak sensors, and the resident app. My team supports the residents and property staff who use it. I hire, train, and coach the agents and run the team day to day.</p>
-<a class="btn" href="{LINKEDIN}">Message me on LinkedIn</a>
+<a class="btn" href="{LINKEDIN}">Message me on LinkedIn ↗</a>
 <section class="g"><h2>What I've built this year</h2><div class="tiles">{''.join(res)}</div></section>
 <section class="g"><h2>How I run the team</h2><div class="cols4">{team}</div></section>
 <section class="g"><h2>Work history</h2><ol class="hist">{hist}</ol></section>
 <section class="g"><h2>Tools I use</h2><div class="chips">{tools}</div></section>
 <section class="g"><h2>Notes</h2><ul class="notes">{notes}</ul></section>
-<section class="g"><h2>Open-source tools</h2><p class="next">I also publish the tools that come out of this work, from an AI-readiness grader for help articles to a read-only Salesforce connector for AI agents. <a href="{HUB}">See all of them</a>.</p></section>"""
+<section class="g"><h2>Open-source tools</h2><p class="next">I also publish the tools that come out of this work, from an AI-readiness grader for help articles to a read-only Salesforce connector for AI agents. <a href="{HUB}">See all of them ↗</a>.</p></section>"""
     return page("Aneesh Khan · Support operations and AI",
                 "Tech Support and AI Ops Lead at iApartments. What I've built for a support team with AI and Salesforce.",
                 body, "Home", 0)
