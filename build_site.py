@@ -102,7 +102,10 @@ def e(s):
 PAGES = [("index.html", "Home"), ("routing/", "Routing"), ("help-center/", "Help center"), ("case-review/", "Case review"), ("notes/", "Notes")]
 
 
-def page(title, desc, body, current, depth):
+SITE = "https://aneeshkhan.com/"
+
+
+def page(title, desc, body, current, depth, path=""):
     up = "../" * depth
     links = []
     for href, label in PAGES[1:]:
@@ -113,7 +116,11 @@ def page(title, desc, body, current, depth):
     return external_new_tab(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Aneesh Khan"><meta property="og:url" content="{SITE}{path}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{SITE}og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Aneesh Khan: support operations, built with AI and Salesforce"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{SITE}{path}">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -146,7 +153,7 @@ def flow(boxes, note=""):
     return "".join(out)
 
 
-def story(s):
+def story(s, slug):
     def ul(items):
         return "<ul>" + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>"
     live = ('<section class="g"><h2>How it went live</h2><div>' + flow(s['flow2']) + '</div></section>') if s.get('flow2') else ''
@@ -163,7 +170,7 @@ def story(s):
 </div></section>
 <section class="g"><h2>Next</h2><p class="next">{e(s['next'])}</p></section>
 <div class="more">{''.join(f'<a href="../{h}">{e(l)}</a>' for h, l in s['more'])}</div>"""
-    return page(f"{s['title']} · Aneesh Khan", s["lede"], body, s["nav"], 1)
+    return page(f"{s['title']} · Aneesh Khan", s["lede"], body, s["nav"], 1, f"{slug}/")
 
 
 STORIES = {
@@ -342,7 +349,7 @@ def note_page(n):
 <h1 class="story">{e(n['title'])}</h1>
 <article class="note" style="margin-top:28px">{''.join(f'<p>{e(x)}</p>' for x in n['body'])}</article>
 <div class="more"><a href="../">All notes</a><a href="../../">Home</a></div>"""
-    return page(f"{n['title']} · Aneesh Khan", n["body"][0], body, "Notes", 2)
+    return page(f"{n['title']} · Aneesh Khan", n["body"][0], body, "Notes", 2, f"notes/{n['slug']}/")
 
 
 def notes_index():
@@ -350,7 +357,7 @@ def notes_index():
     body = f"""<p class="kicker">Notes</p>
 <h1 class="story">Short notes on running support with AI</h1>
 <section class="g"><h2>All notes</h2><ul class="notes">{items}</ul></section>"""
-    return page("Notes · Aneesh Khan", "Short notes on running support with AI.", body, "Notes", 1)
+    return page("Notes · Aneesh Khan", "Short notes on running support with AI.", body, "Notes", 1, "notes/")
 
 
 def main():
@@ -358,7 +365,7 @@ def main():
     open(os.path.join(HERE, "index.html"), "w").write(home())
     for slug, s in STORIES.items():
         os.makedirs(os.path.join(HERE, slug), exist_ok=True)
-        open(os.path.join(HERE, slug, "index.html"), "w").write(story(s))
+        open(os.path.join(HERE, slug, "index.html"), "w").write(story(s, slug))
     os.makedirs(os.path.join(HERE, "notes"), exist_ok=True)
     open(os.path.join(HERE, "notes", "index.html"), "w").write(notes_index())
     for n in NOTES:
