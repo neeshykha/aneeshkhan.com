@@ -1,0 +1,295 @@
+#!/usr/bin/env python3
+"""Build the standalone personal site (home + three story pages) into this folder.
+
+Public copy rules: no firm iApartments figures (volumes, headcount, internal tool counts), no coworker,
+customer, or vendor names. Contact is LinkedIn only. Push only on his yes.
+"""
+import os, html
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+LINKEDIN = "https://www.linkedin.com/in/aneesh-khan-1820b6b5/"
+HUB = "https://neeshykha.github.io/portfolio/"
+SITE_TITLE = "Aneesh Khan"
+
+CSS = """
+:root{--bg:#fff6ec;--card:#fff;--ink:#2b211b;--ink-2:#5c4a3f;--ink-3:#8a7466;--line:#f1dcc8;--rule:#2b211b;
+--accent:#c65d3b;--accent-strong:#a14a2d;--tint:rgba(198,93,59,.10);--dark:#2b211b;--dark-ink:#fff6ec;--dark-ink-2:#e6d3c4;
+--btn:#2b211b;--btn-ink:#fff6ec;--mono:#c65d3b;--mono-ink:#fff;--good:#2f6b3a;
+--sans:'Inter Tight',ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1511;--card:#2a201a;--ink:#f6ebdf;--ink-2:#c8b6a5;--ink-3:#a08d7c;--line:#3a2d25;--rule:#f6ebdf;
+--accent:#e07a52;--accent-strong:#f09a75;--tint:rgba(224,122,82,.14);--dark:#e07a52;--dark-ink:#1c1511;--dark-ink-2:#3a241a;
+--btn:#e07a52;--btn-ink:#1c1511;--mono:#e07a52;--mono-ink:#1c1511;--good:#8fd19e;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px 72px}
+a{color:var(--accent)}
+nav.site{display:flex;gap:20px;flex-wrap:wrap;align-items:center;padding:24px 0 14px;border-bottom:1px solid var(--rule);font-size:15px}
+nav.site .me{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--ink);text-decoration:none;margin-right:auto}
+.mono{width:38px;height:38px;border-radius:50%;background:var(--mono);color:var(--mono-ink);display:grid;place-items:center;font-weight:800;font-size:14px}
+nav.site a{text-decoration:none;font-weight:600}
+nav.site a[aria-current]{color:var(--ink)}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font-size:74px;line-height:.98;letter-spacing:-.045em;font-weight:800;margin-top:56px;max-width:14ch}
+h1 em{font-style:normal;color:var(--accent)}
+h1.story{font-size:58px;max-width:16ch}
+.kicker{font-size:15px;color:var(--ink-3);margin-top:44px;font-weight:600}
+.kicker+h1{margin-top:12px}
+.lede{font-size:20px;line-height:1.5;color:var(--ink-2);max-width:58ch;margin:26px 0 0 33%}
+.btn{display:inline-block;margin:18px 0 0 33%;background:var(--btn);color:var(--btn-ink);border-radius:999px;padding:12px 22px;text-decoration:none;font-weight:700}
+.g{display:grid;grid-template-columns:3fr 9fr;gap:20px;margin-top:56px;border-top:4px solid var(--rule);padding-top:16px}
+.g>h2{font-size:15px;font-weight:700;letter-spacing:0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.story-tiles{align-items:start}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;color:var(--ink-2);font-size:15px}
+.tile b{display:block;color:var(--ink);font-size:21px;line-height:1.2;letter-spacing:-.01em;margin-bottom:6px}
+.tile .safe{display:block;color:var(--ink-3);font-size:14px;margin-top:8px}
+.tile.dark{background:var(--dark);border-color:transparent;color:var(--dark-ink-2)}
+.tile.dark b{color:var(--dark-ink)}.tile.dark .safe{color:var(--dark-ink-2)}
+a.tile{text-decoration:none;display:block}
+a.tile .go{display:block;margin-top:10px;font-weight:700;color:var(--accent)}
+a.tile.dark .go{color:var(--dark-ink)}
+.cols4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.topline b{display:block;border-top:3px solid var(--accent);padding-top:8px;font-size:17px}
+.topline p{margin:6px 0 0;font-size:15px;color:var(--ink-2)}
+.job small{color:var(--accent-strong);font-weight:700}.job b{display:block;font-size:20px}.job .what{font-size:14px;color:var(--ink-3)}
+.job p{font-size:15px;color:var(--ink-2);margin:6px 0 0}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.flow .box{flex:1 1 130px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px}
+.flow .box.me{border:2px solid var(--accent);background:var(--tint)}
+.flow .box b{display:block;font-size:16px}
+.flow .box span{font-size:14px;color:var(--ink-2)}
+.flow .arr{align-self:center;color:var(--ink-3);font-size:20px}
+.legend{font-size:14px;color:var(--ink-2);margin:10px 0 0}
+.legend i{display:inline-block;width:18px;height:10px;border-radius:3px;background:var(--tint);border:2px solid var(--accent);vertical-align:-1px;margin-right:6px}
+.flow-note{font-size:15px;color:var(--ink-2);margin:8px 0 0}
+.tile ul{margin:0;padding-left:20px}.tile li{margin:4px 0;font-size:16px;color:var(--ink-2)}
+.tile h3{font-size:17px;color:var(--ink);margin-bottom:8px}
+.tile.changed{border:2px solid var(--accent)}
+.next{font-size:18px;color:var(--ink-2);margin:0}.next b{color:var(--ink)}
+.more{display:flex;gap:20px;flex-wrap:wrap;margin-top:48px;padding-top:14px;border-top:1px solid var(--rule);font-weight:600}
+footer{margin-top:64px;padding-top:14px;border-top:1px solid var(--rule);font-size:14px;color:var(--ink-3)}
+@media (max-width:820px){.wrap{padding:0 20px 56px}h1{font-size:44px}h1.story{font-size:38px}.lede,.btn{margin-left:0}
+.g{grid-template-columns:1fr;gap:12px;margin-top:44px}.tiles,.cols4,.cols3{grid-template-columns:1fr}
+.flow{flex-direction:column}.flow .box{flex:0 0 auto}.flow .arr{transform:rotate(90deg);align-self:flex-start;margin-left:16px}}
+"""
+
+FAVICON = ("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22>"
+           "<rect width=%22100%22 height=%22100%22 rx=%2250%22 fill=%22%23c65d3b%22/>"
+           "<text x=%2250%22 y=%2268%22 font-size=%2252%22 text-anchor=%22middle%22 fill=%22white%22 "
+           "font-family=%22sans-serif%22 font-weight=%22700%22>AK</text></svg>")
+
+
+def e(s):
+    return html.escape(s, quote=False)
+
+
+PAGES = [("index.html", "Home"), ("routing/", "Routing"), ("help-center/", "Help center"), ("case-review/", "Case review")]
+
+
+def page(title, desc, body, current, depth):
+    up = "../" * depth
+    links = []
+    for href, label in PAGES[1:]:
+        cur = ' aria-current="page"' if label == current else ""
+        links.append(f'<a href="{up}{href}"{cur}>{label}</a>')
+    nav = (f'<nav class="site"><a class="me" href="{up or "./"}"><span class="mono">AK</span>Aneesh Khan</a>' + "".join(links)
+           + f'<a href="{LINKEDIN}">LinkedIn ↗</a></nav>')
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="{FAVICON}"><link rel="stylesheet" href="{up}style.css"></head>
+<body><div class="wrap">{nav}
+{body}
+<footer>Aneesh Khan · Atlanta · <a href="{LINKEDIN}">Message me on LinkedIn</a> · <a href="{HUB}">Open-source tools I've built</a></footer>
+</div></body></html>
+"""
+
+
+def flow(boxes, note=""):
+    out = ['<div class="flow" role="img" aria-label="Flow diagram">']
+    for i, (t, s, me) in enumerate(boxes):
+        if i:
+            out.append('<span class="arr" aria-hidden="true">→</span>')
+        out.append(f'<div class="box{" me" if me else ""}"><b>{e(t)}</b><span>{e(s)}</span></div>')
+    out.append("</div>")
+    out.append('<p class="legend"><i></i>Where I approve the step or can undo it</p>')
+    if note:
+        out.append(f'<p class="flow-note">{e(note)}</p>')
+    return "".join(out)
+
+
+def story(s):
+    def ul(items):
+        return "<ul>" + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>"
+    live = ('<section class="g"><h2>How it went live</h2><div>' + flow(s['flow2']) + '</div></section>') if s.get('flow2') else ''
+    body = f"""<p class="kicker">{e(s['kicker'])}</p>
+<h1 class="story">{e(s['title'])}</h1>
+<p class="lede">{e(s['lede'])}</p>
+<section class="g"><h2>How it works</h2><div>{flow(s['flow'], s.get('flow_note', ''))}</div></section>
+{live}
+<section class="g"><h2>The work</h2><div class="tiles story-tiles">
+<div class="tile dark"><h3 style="color:var(--dark-ink)">Before</h3><p style="margin:0">{e(s['before'])}</p></div>
+<div class="tile"><h3>What I built</h3>{ul(s['built'])}</div>
+<div class="tile changed"><h3>What changed</h3>{ul(s['changed'])}</div>
+<div class="tile"><h3>How I kept it safe</h3>{ul(s['safe'])}</div>
+</div></section>
+<section class="g"><h2>Next</h2><p class="next">{e(s['next'])}</p></section>
+<div class="more">{''.join(f'<a href="../{h}">{e(l)}</a>' for h, l in s['more'])}</div>"""
+    return page(f"{s['title']} · Aneesh Khan", s["lede"], body, s["nav"], 1)
+
+
+STORIES = {
+    "routing": dict(
+        nav="Routing", kicker="Salesforce Omni-Channel · Tier 1 support · 2026",
+        title="Routing that doesn't wait on a person",
+        lede="How I moved our Tier 1 team from picking cases out of a shared queue to Salesforce pushing each new case to whoever's free.",
+        flow=[("New case", "email, phone, or text", False),
+              ("Routed queue", "anything that needs an agent", False),
+              ("Push to the freest agent", "by open capacity", False),
+              ("Agent accepts", "the case has an owner", False)],
+        flow_note="When an agent signs off, a handback flow returns their open cases to the routed queue. Cases that shouldn't be pushed wait in a separate parked queue.",
+        flow2=[("Build in the sandbox", "weeks of live testing", False),
+               ("Scripted tests and a pilot", "13 of 13 tests, two agents", False),
+               ("My go-live call", "after a read-only production check", True),
+               ("Live, rollback ready", "one deploy undoes it", True)],
+        before="New cases landed in one shared queue. Agents took them by hand or a teammate handed them out, and a lot of cases sat with no owner until someone noticed.",
+        built=["Omni-Channel push routing that sends each new case to the agent with the most open capacity.",
+               "A parked queue, kept apart from the routed one, for cases that shouldn't be pushed.",
+               "A handback flow that returns an agent's open cases to the queue when they sign off.",
+               "A guard so nobody can claim a case around the router, and in-progress cases counted toward each agent's capacity."],
+        changed=["New cases reach an agent in seconds instead of minutes.",
+                 "Nobody on the team spends time handing out work.",
+                 "After go-live I gave text and case pushes different alert sounds, after tracing a rise in missed text pushes to the two sounding alike."],
+        safe=["Weeks of build and live testing in the sandbox, including 13 of 13 scripted tests and a two-agent pilot.",
+              "A read-only production check before deploy, which caught a bug in the deploy package.",
+              "A rollback that takes one deploy, and a same-day decision point to keep it or roll back.",
+              "The team heard about every change before it went live."],
+        next="A status form that asks Tier 1 for what each case status needs, already built and tested in the sandbox.",
+        more=[("help-center/", "Next: a help center the AI agent can answer from"), ("case-review/", "A daily review of every stuck case")]),
+    "help-center": dict(
+        nav="Help center", kicker="Salesforce Knowledge · AI support agent · 2026",
+        title="A help center our AI agent can answer from",
+        lede="How I rebuilt the knowledge base behind our AI support agent and our public help site over a few days of releases.",
+        flow=[("Real cases, Jira, Slack, calls", "what residents actually ask", False),
+              ("Evidence pack per topic", "keep, merge, rewrite, or retire", False),
+              ("Draft with Claude", "checked against test logins", False),
+              ("My approval", "every article, by hand", True),
+              ("Release and resync", "one-command rollback ready", True)],
+        before="The AI agent could only answer from articles it could read. Some were in a format it skipped, many still carried years-old text, and some questions residents asked every day had no article at all.",
+        built=["An evidence pack for each topic from real cases, Jira tickets, Slack threads, and call transcripts, with a keep, merge, rewrite, or retire call on every article.",
+               "New and rewritten articles drafted with Claude, with every how-to checked screen by screen against test logins in the app and admin portal.",
+               "Articles converted to the format the AI agent reads, and retired links redirected.",
+               "A restyled public site where the agent's answer shows above the search results.",
+               "Internal guides for the Tier 1 team on what to check before escalating."],
+        changed=["The AI agent can read every public article, and most of the outdated ones are rewritten or retired.",
+                 "When I replayed questions the agent had missed before the rebuild, most now get a better answer.",
+                 "A contact form that hadn't created a single case in a year, because guests couldn't create cases, is gone."],
+        safe=["A one-command rollback on every production release, and the AI agent resynced after each one.",
+              "Every draft approved by hand, and no known-bug text in public articles.",
+              "Coworker and resident details scrubbed from every screenshot.",
+              "A sandbox test of Salesforce's newer site framework on a phone before deciding whether to move."],
+        next="Let phone readership numbers decide whether to move the site to the newer framework, which loaded articles about three times faster in my test.",
+        more=[("routing/", "Routing that doesn't wait on a person"), ("case-review/", "Next: a daily review of every stuck case")]),
+    "case-review": dict(
+        nav="Case review", kicker="Claude Code · Salesforce, Jira, Slack · 2026",
+        title="A daily review of every stuck case",
+        lede="How I replaced a weekly sweep of escalated cases with an AI-drafted review three times a weekday, where I approve every change.",
+        flow=[("Salesforce, Jira, Slack", "every escalated, waiting, or pending case", False),
+              ("One line per case", "and a drafted next step", False),
+              ("My approval card", "approve, edit, redirect, or overrule", True),
+              ("Write and log", "Salesforce, Jira, or Slack", False)],
+        flow_note="Every time I correct a draft, the case can become a test. A regression suite replays those corrections against new versions of the workflow.",
+        before="Escalated, waiting-on-engineering, and pending cases were checked by hand against a weekly checklist, and the context for each one lived in three places: the case, the Jira ticket, and the Slack thread.",
+        built=["Three runs a weekday that pull every escalated, waiting-on-engineering, and pending case with its Jira ticket and Slack thread.",
+               "A one-line summary per case and a drafted next step: a note to Tier 1, an email to the customer, a Jira filing, or a Slack reply.",
+               "An approval card for each decision. On my yes it makes the Salesforce change, files the ticket, or sends the reply, and logs it.",
+               "A full pass each morning and lighter passes later that cover only what moved.",
+               "A regression suite built from the workflow's own past mistakes."],
+        changed=["Every escalated case gets looked at three times a weekday instead of once a week.",
+                 "Most drafts go out as written, so my time goes to the cases that need judgment.",
+                 "The regression suite caught a bug that would have sent Tier 1 a placeholder where a ticket number belonged."],
+        safe=["Nothing changes in Salesforce until I approve the exact text on the card.",
+              "Each case is rechecked right before a write runs, and every write is logged.",
+              "A scope check keeps findings about a whole property from going to a single customer.",
+              "Reads go through a read-only Salesforce connector; writes run only through approved scripts."],
+        next="Feed it the nightly call transcripts, so a claim about what was said on a call can be checked before a reply goes out.",
+        more=[("routing/", "Routing that doesn't wait on a person"), ("help-center/", "A help center the AI agent can answer from")]),
+}
+
+HOME_RESULTS = [
+    ("routing/", "New cases reach an agent in seconds instead of minutes",
+     "I moved our Tier 1 team to push routing in Salesforce, so nobody hands out cases by hand anymore.",
+     "Tested in the sandbox with a two-agent pilot first, with a one-deploy rollback ready."),
+    ("help-center/", "Every public help article can now be read by our AI agent",
+     "I rebuilt the knowledge base it answers from, so residents get answers the agent couldn't give before.",
+     "Every article approved by hand, with a one-command rollback on each release."),
+    ("case-review/", "Every stuck case gets reviewed three times a weekday",
+     "A Claude workflow drafts the next step for each escalated case, so my time goes to the ones that need judgment.",
+     "Nothing changes in Salesforce until I approve it, and every write is logged."),
+    ("", "An AI vendor's email launch waited until it passed my tests",
+     "Scripted test emails showed the agent missing handoffs, so I recommended holding the launch, and the vendor took on every fix I asked for.",
+     "Test traffic only, each result checked in Salesforce and in the vendor's own log."),
+]
+TEAM = [
+    ("Hiring and scheduling", "I hire for the Tier 1 team through our outsourcing partner, and when we lost a late-shift seat I rebuilt the schedule as lines the team bid on, and every agent accepted one."),
+    ("Training", "New hires train on a sandbox queue of real cases, recorded calls, and quizzes before they take live work, with an internal hub they can come back to on live work."),
+    ("Coaching", "I coach from a weekly AI-graded review of calls and cases, and I turned eight weeks of email audits into writing rules for the team's Slack writing coach."),
+    ("Escalation", "I own the line between Tier 1, field technicians, and engineering: what each team handles, and what a good handoff looks like."),
+]
+JOBS = [
+    ("Luma", "2016 to 2018", "Mesh Wi-Fi startup, later acquired by First Alert",
+     "First support hire, before launch. Grew support to 6 in-house and 12 outsourced agents, wrote the knowledge base, and moved chat from Zendesk to Intercom."),
+    ("First Alert", "2018 to 2022", "Smoke and CO alarms and smart home",
+     "Led teams of 12 to 20 agents, moved support from Zendesk to Salesforce, QA-tested 40+ firmware releases, and trained the team that took support over after the sale."),
+    ("iApartments", "2023 to now", "Smart-apartment technology",
+     "Inherited the support team and rebuilt it around AI: a Tier 1 team in the Philippines, the Dominican Republic, and Brazil, an AI agent I helped pick and roll out, and Salesforce automation I build myself."),
+]
+STEPS = [
+    ("Before the first support hire", "An AI agent answers from the help center on day one, and someone reads what it closed every week."),
+    ("The first support hire", "One person owns support and the AI agent together, with a knowledge base and escalation rules written from real tickets."),
+    ("A Tier 1 team", "Agents in other time zones take what the AI can't, and every week someone checks what the AI actually solved."),
+]
+
+
+def home():
+    res = []
+    for i, (href, b, rest, safe) in enumerate(HOME_RESULTS):
+        cls = "tile dark" if i == 0 else "tile"
+        inner = f"<b>{e(b)}</b>{e(rest)}<span class=\"safe\">How I kept it safe: {e(safe)}</span>"
+        if href:
+            res.append(f'<a class="{cls}" href="{href}">{inner}<span class="go">Read how →</span></a>')
+        else:
+            res.append(f'<div class="{cls}">{inner}</div>')
+    jobs = "".join(f'<div class="job"><small>{e(w)}</small><b>{e(n)}</b><div class="what">{e(k)}</div><p>{e(p)}</p></div>'
+                   for n, w, k, p in JOBS)
+    team = "".join(f'<div class="topline"><b>{e(h)}</b><p>{e(p)}</p></div>' for h, p in TEAM)
+    head = "I run a support team across three countries and build the <em>AI and Salesforce tools</em> it works with."
+    body = f"""<p class="kicker">Tech Support and AI Ops Lead at iApartments · Atlanta · Ten years in support</p>
+<h1>{head}</h1>
+<p class="lede">iApartments makes smart-apartment technology: locks, thermostats, leak sensors, and the resident app. My team supports the residents and property staff who use it. I hire, train, and coach the agents and run the team day to day.</p>
+<a class="btn" href="{LINKEDIN}">Message me on LinkedIn</a>
+<section class="g"><h2>What I've built this year</h2><div class="tiles">{''.join(res)}</div></section>
+<section class="g"><h2>How I run the team</h2><div class="cols4">{team}</div></section>
+<section class="g"><h2>Where I've built support teams</h2><div class="cols3">{jobs}</div></section>
+<section class="g"><h2>Open-source tools</h2><p class="next">I also publish the tools that come out of this work, from an AI-readiness grader for help articles to a read-only Salesforce connector for AI agents. <a href="{HUB}">See all of them</a>.</p></section>"""
+    return page("Aneesh Khan · Support operations and AI",
+                "Tech Support and AI Ops Lead at iApartments. What I've built for a support team with AI and Salesforce.",
+                body, "Home", 0)
+
+
+def main():
+    open(os.path.join(HERE, "style.css"), "w").write(CSS.strip() + "\n")
+    open(os.path.join(HERE, "index.html"), "w").write(home())
+    for slug, s in STORIES.items():
+        os.makedirs(os.path.join(HERE, slug), exist_ok=True)
+        open(os.path.join(HERE, slug, "index.html"), "w").write(story(s))
+    print("built", 1 + len(STORIES), "pages in", HERE)
+
+
+if __name__ == "__main__":
+    main()
