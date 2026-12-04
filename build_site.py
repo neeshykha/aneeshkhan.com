@@ -54,6 +54,21 @@ a.tile.dark .go{color:var(--dark-ink)}
 .topline p{margin:6px 0 0;font-size:15px;color:var(--ink-2)}
 .job small{color:var(--accent-strong);font-weight:700}.job b{display:block;font-size:20px}.job .what{font-size:14px;color:var(--ink-3)}
 .job p{font-size:15px;color:var(--ink-2);margin:6px 0 0}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.hist li:first-child{padding-top:0}
+.hist .when{font-size:14px;color:var(--ink-3);font-weight:600;padding-top:3px}
+.hist b{display:block;font-size:18px}.hist .co{color:var(--accent-strong);font-weight:600}
+.hist p{margin:4px 0 0;font-size:15px;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600}
+.notes{list-style:none;margin:0;padding:0}
+.notes li{padding:12px 0;border-bottom:1px solid var(--line)}
+.notes a{font-size:19px;font-weight:700;text-decoration:none;color:var(--ink)}.notes a:hover{color:var(--accent)}
+.notes small{display:block;color:var(--ink-3);font-size:14px}
+article.note{max-width:66ch}
+article.note p{font-size:19px;line-height:1.6;color:var(--ink-2);margin:0 0 18px}
+.draft{display:inline-block;background:var(--tint);border:1px solid var(--accent);color:var(--accent-strong);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;margin-left:8px;vertical-align:3px}
 .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
 .flow .box{flex:1 1 130px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px}
 .flow .box.me{border:2px solid var(--accent);background:var(--tint)}
@@ -70,7 +85,7 @@ a.tile.dark .go{color:var(--dark-ink)}
 .more{display:flex;gap:20px;flex-wrap:wrap;margin-top:48px;padding-top:14px;border-top:1px solid var(--rule);font-weight:600}
 footer{margin-top:64px;padding-top:14px;border-top:1px solid var(--rule);font-size:14px;color:var(--ink-3)}
 @media (max-width:820px){.wrap{padding:0 20px 56px}h1{font-size:44px}h1.story{font-size:38px}.lede,.btn{margin-left:0}
-.g{grid-template-columns:1fr;gap:12px;margin-top:44px}.tiles,.cols4,.cols3{grid-template-columns:1fr}
+.g{grid-template-columns:1fr;gap:12px;margin-top:44px}.hist li{grid-template-columns:1fr;gap:4px}.tiles,.cols4,.cols3{grid-template-columns:1fr}
 .flow{flex-direction:column}.flow .box{flex:0 0 auto}.flow .arr{transform:rotate(90deg);align-self:flex-start;margin-left:16px}}
 """
 
@@ -84,7 +99,7 @@ def e(s):
     return html.escape(s, quote=False)
 
 
-PAGES = [("index.html", "Home"), ("routing/", "Routing"), ("help-center/", "Help center"), ("case-review/", "Case review")]
+PAGES = [("index.html", "Home"), ("routing/", "Routing"), ("help-center/", "Help center"), ("case-review/", "Case review"), ("notes/", "Notes")]
 
 
 def page(title, desc, body, current, depth):
@@ -249,6 +264,30 @@ JOBS = [
     ("iApartments", "2023 to now", "Smart-apartment technology",
      "Inherited the support team and rebuilt it around AI: a Tier 1 team in the Philippines, the Dominican Republic, and Brazil, an AI agent I helped pick and roll out, and Salesforce automation I build myself."),
 ]
+HISTORY = [
+    ("Feb 2023 to now", "Tech Support and AI Ops Lead", "iApartments", "Inherited the support team and rebuilt it around AI and Salesforce automation."),
+    ("Apr 2022 to Dec 2022", "Tier 3 Support Lead", "First Alert (Resideo)", "Led escalations, moved support from Zendesk to Salesforce, and trained the team that took it over."),
+    ("Jan 2018 to Apr 2022", "Tier 2 Support Lead", "First Alert (Newell Brands)", "Led teams of 12 to 20 agents and QA-tested 40+ firmware releases."),
+    ("Apr 2016 to Jan 2018", "Tier 2 Support Lead", "Luma, acquired by First Alert", "First support hire, before launch; grew support to 6 in-house and 12 outsourced agents."),
+    ("May 2015 to Apr 2016", "Junior Systems Engineer", "Georgia Tech Institute for Information Security & Privacy", "Ran 25+ Linux and Windows servers for security research."),
+]
+TOOLS = ["Salesforce Service Cloud", "Flows", "Omni-Channel", "Knowledge", "SOQL", "Jira", "Slack", "RingCentral",
+         "Claude Code", "MCP servers", "Python"]
+NOTES = [
+    dict(slug="test-like-a-resident", date="Dec 2026", title="Test the AI agent the way a resident would",
+         body=["Before our AI agent took over inbound email, I wrote test emails the way residents and property staff actually write, including replies to old threads. Then I graded each one twice, once in Salesforce and once in the vendor's own log, against our escalation policy.",
+               "The replies read well, but the agent told people it had passed them to a person when no handoff had happened. A demo never shows that failure, because a demo only checks the reply.",
+               "I recommended holding the launch, and the vendor took on every fix I asked for before we went further. Now I grade what the agent actually did and check it against what it told the person."]),
+    dict(slug="measure-your-own-tools", date="Dec 2026", title="I measured my own dashboard and cut it to a dot",
+         body=["I built myself an operations board: a menu bar app that read Salesforce every two minutes and showed escalations, open cases, and each agent's status.",
+               "Two weeks in, I checked how I actually used it. The full board had gone unopened for days at a time, and the summary was red almost constantly, so red meant nothing.",
+               "I cut it down to a single dot that turns red only when something needs action within the hour, and tuned the rules until red was rare enough to matter. If you build a tool for yourself, measure whether you use it, the same way you would for a team."]),
+    dict(slug="every-write-waits", date="Dec 2026", title="Every write waits for my yes",
+         body=["Three times a weekday, a Claude workflow reads every escalated case with its Jira ticket and Slack thread and drafts what should happen next. It never acts on its own.",
+               "Each draft becomes a card, and I approve, edit, redirect, or overrule it before anything changes in Salesforce. Most cards go through as written, so my attention goes to the few that need judgment.",
+               "When I correct one, the correction can become a test, so the same mistake gets caught before the next version ships. That suite has already caught a bug that would have sent the team a placeholder instead of a ticket number. The approval step is why I trust it with real cases."]),
+]
+
 STEPS = [
     ("Before the first support hire", "An AI agent answers from the help center on day one, and someone reads what it closed every week."),
     ("The first support hire", "One person owns support and the AI agent together, with a knowledge base and escalation rules written from real tickets."),
@@ -268,6 +307,9 @@ def home():
     jobs = "".join(f'<div class="job"><small>{e(w)}</small><b>{e(n)}</b><div class="what">{e(k)}</div><p>{e(p)}</p></div>'
                    for n, w, k, p in JOBS)
     team = "".join(f'<div class="topline"><b>{e(h)}</b><p>{e(p)}</p></div>' for h, p in TEAM)
+    hist = "".join(f'<li><span class="when">{e(w)}</span><div><b>{e(t)}</b><span class="co">{e(c)}</span><p>{e(d)}</p></div></li>' for w, t, c, d in HISTORY)
+    tools = "".join(f"<span>{e(t)}</span>" for t in TOOLS)
+    notes = "".join(f'<li><a href="notes/{n["slug"]}/">{e(n["title"])}</a>{DRAFT}<small>{e(n["date"])}</small></li>' for n in NOTES)
     head = "I run a support team across three countries and build the <em>AI and Salesforce tools</em> it works with."
     body = f"""<p class="kicker">Tech Support and AI Ops Lead at iApartments · Atlanta · Ten years in support</p>
 <h1>{head}</h1>
@@ -275,11 +317,32 @@ def home():
 <a class="btn" href="{LINKEDIN}">Message me on LinkedIn</a>
 <section class="g"><h2>What I've built this year</h2><div class="tiles">{''.join(res)}</div></section>
 <section class="g"><h2>How I run the team</h2><div class="cols4">{team}</div></section>
-<section class="g"><h2>Where I've built support teams</h2><div class="cols3">{jobs}</div></section>
+<section class="g"><h2>Work history</h2><ol class="hist">{hist}</ol></section>
+<section class="g"><h2>Tools I use</h2><div class="chips">{tools}</div></section>
+<section class="g"><h2>Notes</h2><ul class="notes">{notes}</ul></section>
 <section class="g"><h2>Open-source tools</h2><p class="next">I also publish the tools that come out of this work, from an AI-readiness grader for help articles to a read-only Salesforce connector for AI agents. <a href="{HUB}">See all of them</a>.</p></section>"""
     return page("Aneesh Khan · Support operations and AI",
                 "Tech Support and AI Ops Lead at iApartments. What I've built for a support team with AI and Salesforce.",
                 body, "Home", 0)
+
+
+DRAFT = '<span class="draft">Draft</span>' if os.environ.get("SITE_DRAFT") == "1" else ""
+
+
+def note_page(n):
+    body = f"""<p class="kicker">{e(n['date'])} · Notes{DRAFT}</p>
+<h1 class="story">{e(n['title'])}</h1>
+<article class="note" style="margin-top:28px">{''.join(f'<p>{e(x)}</p>' for x in n['body'])}</article>
+<div class="more"><a href="../">All notes</a><a href="../../">Home</a></div>"""
+    return page(f"{n['title']} · Aneesh Khan", n["body"][0], body, "Notes", 2)
+
+
+def notes_index():
+    items = "".join(f'<li><a href="{n["slug"]}/">{e(n["title"])}</a>{DRAFT}<small>{e(n["date"])}</small></li>' for n in NOTES)
+    body = f"""<p class="kicker">Notes</p>
+<h1 class="story">Short notes on running support with AI</h1>
+<section class="g"><h2>All notes</h2><ul class="notes">{items}</ul></section>"""
+    return page("Notes · Aneesh Khan", "Short notes on running support with AI.", body, "Notes", 1)
 
 
 def main():
@@ -288,6 +351,11 @@ def main():
     for slug, s in STORIES.items():
         os.makedirs(os.path.join(HERE, slug), exist_ok=True)
         open(os.path.join(HERE, slug, "index.html"), "w").write(story(s))
+    os.makedirs(os.path.join(HERE, "notes"), exist_ok=True)
+    open(os.path.join(HERE, "notes", "index.html"), "w").write(notes_index())
+    for n in NOTES:
+        os.makedirs(os.path.join(HERE, "notes", n["slug"]), exist_ok=True)
+        open(os.path.join(HERE, "notes", n["slug"], "index.html"), "w").write(note_page(n))
     print("built", 1 + len(STORIES), "pages in", HERE)
 
 
