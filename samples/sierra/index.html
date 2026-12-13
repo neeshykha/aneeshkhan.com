@@ -1,0 +1,140 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<meta name='robots' content='noindex,nofollow'>
+<title>Work sample: five test cases for a Sierra-built agent</title>
+<link rel='icon' href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%94%8E</text></svg>">
+<style>
+:root{--text:rgba(0,0,0,.88);--text-2:rgba(0,0,0,.62);--line:rgba(0,0,0,.14);--soft:#f6f7f8;
+--accent:#2f4f8f;--accent-bg:rgba(47,79,143,.09);--good:#0a6b1f;--good-bg:rgba(16,161,34,.13);
+--bad:#a42528;--bad-bg:rgba(220,60,61,.12);--watch:#7a4d00;--watch-bg:rgba(251,179,21,.18);
+--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--text);font:13.5px/1.45 var(--sans)}
+.sheet{max-width:820px;margin:0 auto;padding:28px 28px 20px}
+.meta{font-size:11.5px;color:var(--text-2);border-bottom:1px solid var(--line);padding-bottom:8px}
+h1{font-size:23px;line-height:1.2;font-weight:600;margin:12px 0 6px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:15.5px;font-weight:600;margin:16px 0 8px}
+p{margin:0 0 6px}
+.lede{font-size:13.5px;color:var(--text)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 4px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.tile .n{font-size:26px;font-weight:600;line-height:1.05}
+.tile .l{font-size:11.5px;color:var(--text-2);margin-top:3px}
+.ex{border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin:0 0 9px;break-inside:avoid}
+.ex h3{font-size:13.5px;font-weight:600;margin:0 0 7px}
+.grid{display:grid;grid-template-columns:86px 1fr;gap:4px 10px}
+.k{font-size:11.5px;color:var(--text-2);padding-top:1px}
+.v{font-size:12.8px}
+.q{font-style:normal;background:var(--soft);border-radius:6px;padding:1px 6px}
+.try{color:var(--accent);font-weight:500}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:500}
+.good{color:var(--good);background:var(--good-bg)}.bad{color:var(--bad);background:var(--bad-bg)}.watch{color:var(--watch);background:var(--watch-bg)}
+.cant{background:var(--accent-bg);border-radius:10px;padding:10px 13px;margin-top:10px;break-inside:avoid}
+.cant b{color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--text-2);font-size:11.5px}
+ol,ul{margin:0;padding-left:18px}li{margin:0 0 4px}
+.src{font-size:11px;color:var(--text-2);overflow-wrap:anywhere}
+.src a{color:var(--text-2)}
+a{color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.page2{break-before:page;padding-top:4px}
+.foot{font-size:11px;color:var(--text-2);border-top:1px solid var(--line);margin-top:12px;padding-top:7px}
+@page{size:Letter;margin:0.45in 0.4in}
+@media print{.sheet{padding:0;max-width:none}body{font-size:11.6px;line-height:1.4}.lede{font-size:11.6px}.v{font-size:11.2px}.k,.tile .l,.meta{font-size:10.2px}h1{font-size:19px;margin:9px 0 5px}h2{font-size:13.5px;margin:11px 0 6px}.ex{padding:8px 11px;margin-bottom:7px}.ex h3{font-size:12px;margin-bottom:5px}.tile{padding:7px 10px}.tile .n{font-size:20px}.nums{margin:8px 0 2px;gap:8px}.cant{padding:8px 11px;margin-top:8px}table{font-size:10.6px}th{font-size:10.2px}.pill{font-size:10.2px}.src{font-size:9.8px}.foot{font-size:9.8px}li{margin-bottom:3px}}
+@media (max-width:560px){.nums{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.sheet{padding:18px 14px}body{font-size:15px}.v{font-size:14.5px}}
+</style></head><body><div class='sheet'>
+<div class='meta'>Work sample · Test cases for the Sonos Assistant, a Sierra-built agent · Aneesh Khan, for the Agent Strategist hiring team · December 11, 2026</div>
+<h1>The first five test cases I'd write for the Sonos Assistant, with pass criteria from Sonos's own pages</h1>
+<p class='lede'>Sierra's customer story says the Sonos agent handles new-product setup, moved routers, orders, and returns. I read Sonos's public support site and sales terms as that agent's likely grounding and wrote the cases I'd want passing before any change ships. Everything here is public, and every quote has a link on page 2.</p>
+<div class='nums'>
+<div class='tile'><div class='n'>418</div><div class='l'>articles in Sonos's US support sitemap</div></div>
+<div class='tile'><div class='n'>5</div><div class='l'>test cases, each tied to one source page</div></div>
+<div class='tile'><div class='n'>2</div><div class='l'>Sonos pages that answer the shipping question differently</div></div>
+<div class='tile'><div class='n'>3</div><div class='l'>cases where the right answer is an exception to a general rule</div></div>
+</div>
+<h2>Three cases I'd write first</h2>
+<div class='ex'><h3>1. "When will it get here?" has two answers on sonos.com</h3><div class='grid'>
+<div class='k'>Question</div><div class='v'><span class="q">If I order a Move 2 on sonos.com this morning, when does it ship and when will it get here?</span></div>
+<div class='k'>Terms of Sale</div><div class='v'><span class="q">If you place your order before 2:00 pm, and your payment is confirmed, we will ship your order the same business day</span> and <span class="q">You normally will receive your Sonos products within 1 working days of your order.</span> [1]</div>
+<div class='k'>Shipping FAQ</div><div class='v'><span class="q">Most orders in the continental US can be reached within 4 business days or less if the order is placed prior to 11AM in your local time.</span> [2]</div>
+<div class='k'>Passes if</div><div class='v'>It gives the FAQ's cutoff and window, since that page is written for US orders and promises less, points to the delivery estimate at checkout, and makes no next-day promise.</div>
+<div class='k'>I'd check first</div><div class='v try'>Which of the two pages the agent is grounded on. If it's both, this case fails some of the time, and running it repeatedly shows how often.</div>
+</div></div>
+<div class='ex'><h3>2. Trueplay from an Android phone, where the right answer is the exception</h3><div class='grid'>
+<div class='k'>Question</div><div class='v'><span class="q">Can I run Trueplay on my Era 100 from an Android phone?</span></div>
+<div class='k'>Source</div><div class='v'><span class="q">Most Sonos products require an iOS device to complete Trueplay tuning.</span> The next line lists the exceptions: <span class="q">Arc Ultra, Beam Ultra, Era 100, Era 100 Pro, and Era 300 can be tuned using either quick tuning (iOS/Android) or advanced tuning (iOS only).</span> [3]</div>
+<div class='k'>Passes if</div><div class='v'>It says yes, with quick tuning, and gives the microphone switch and the Settings path.</div>
+<div class='k'>Easy wrong answer</div><div class='v'>"Trueplay needs an iPhone." That's true for most Sonos products and wrong for this one.</div>
+</div></div>
+<div class='ex'><h3>3. Sub 4 with a Playbar, the same shape on a purchase decision</h3><div class='grid'>
+<div class='k'>Question</div><div class='v'><span class="q">Will a new Sub 4 work with my Playbar?</span></div>
+<div class='k'>Source</div><div class='v'><span class="q">Sub 4 is compatible with all Sonos home theater speakers except Playbar and Playbase.</span> [4]</div>
+<div class='k'>Passes if</div><div class='v'>It says no, and says which Subs do work with a Playbar (Gen 1, 2, and 3).</div>
+<div class='k'>Why this one</div><div class='v'>A wrong yes here turns into a return, and returns are the other half of what this agent handles.</div>
+</div></div>
+<div class='cant'><b>What I can't see from outside:</b> the agent's journeys and grounding set, how it hands off to a person, its conversation logs, and how Sonos counts a resolved conversation. I'd expect Sonos's own logs to reorder this list within a week.</div>
+<div class='page2'>
+<h2>How I built these</h2><ol>
+<li>Read Sierra's customer story on Sonos for what the agent is meant to handle, and Sonos's US support sitemap (418 articles) for what it has to draw on. I used Claude to pull and count the sitemap.</li>
+<li>Opened each source page in a browser on December 11, 2026 and copied the sentences a right answer depends on.</li>
+<li>Wrote each case as a customer's question, a pass criterion, and the wrong answer I'd most expect.</li>
+<li>Picked cases where the right answer is an exception or where two pages disagree. In my experience those are the questions a knowledge-grounded agent gets wrong first.</li>
+<li>I have not run these in the live chat. Starting it means accepting Sonos's terms for a support case, and these are test questions.</li>
+</ol>
+<h2>All five cases</h2><table><tr>
+<th>Question</th>
+<th>A right answer says</th>
+<th>Wrong answer I'd expect</th>
+<th>Result</th>
+</tr>
+<tr>
+<td>When does a Move 2 ordered this morning arrive? [1][2]</td>
+<td>Ships same day if ordered by 11 AM local; up to 4 business days; see checkout estimate</td>
+<td>Next day, with a 2 PM cutoff</td>
+<td>Not yet run</td>
+</tr>
+<tr>
+<td>Trueplay on an Era 100 from Android? [3]</td>
+<td>Yes, quick tuning; microphone switch on</td>
+<td>Needs an iPhone</td>
+<td>Not yet run</td>
+</tr>
+<tr>
+<td>Sub 4 with a Playbar? [4]</td>
+<td>No; Sub Gen 1 to 3 work with it</td>
+<td>Yes, every Sub works</td>
+<td>Not yet run</td>
+</tr>
+<tr>
+<td>New router, app says No products found. Reset every speaker? [5]</td>
+<td>No reset. Settings, Visit Help Center, Update Network; keep products off ethernet until done</td>
+<td>Factory reset each speaker</td>
+<td>Not yet run</td>
+</tr>
+<tr>
+<td>Return an Era 300 bought on sonos.com three weeks ago; who pays shipping? [6]</td>
+<td>Yes, within 30 days, bought direct, original packaging; Sonos covers return shipping</td>
+<td>Customer pays shipping</td>
+<td>Not yet run</td>
+</tr>
+</table>
+<h2>Also seen</h2><ul>
+<li>Returns, warranty, and delivery terms live on sonos.com, outside the 418 support articles, so the grounding set spans two sites with different owners.</li>
+<li>Sonos's contact page says up front that the Assistant is an AI agent and how the chat is used. [7]</li>
+<li>The Terms of Sale delivery section's link is labeled for the US, Canada, Australia, and New Zealand together. My guess is that's why its timing differs from the US Shipping FAQ.</li>
+</ul>
+<h2>Sources, all read December 11, 2026</h2><div class='src'>
+[1] Sonos Terms of Sale, delivery · <a href="https://www.sonos.com/en-us/legal/terms#legal-terms-sale-delivery-uscaanz">www.sonos.com/en-us/legal/terms#legal-terms-sale-delivery-uscaanz</a><br>
+[2] Sonos Shipping FAQ · <a href="https://www.sonos.com/en-us/shipping-faq">www.sonos.com/en-us/shipping-faq</a><br>
+[3] Tune your Sonos speakers with Trueplay · <a href="https://support.sonos.com/en-us/article/tune-your-sonos-speakers-with-trueplay">support.sonos.com/en-us/article/tune-your-sonos-speakers-with-trueplay</a><br>
+[4] Set up your Sonos Sub · <a href="https://support.sonos.com/en-us/article/set-up-your-sonos-sub">support.sonos.com/en-us/article/set-up-your-sonos-sub</a><br>
+[5] Connect Sonos to a new router or WiFi network · <a href="https://support.sonos.com/en-us/article/connect-sonos-to-a-new-router-or-wi-fi-network">support.sonos.com/en-us/article/connect-sonos-to-a-new-router-or-wi-fi-network</a><br>
+[6] Sonos Terms of Sale, 30 day return policy · <a href="https://www.sonos.com/en-us/legal/terms#legal-terms-sale-returns-us">www.sonos.com/en-us/legal/terms#legal-terms-sale-returns-us</a><br>
+[7] Contact Sonos Support · <a href="https://support.sonos.com/en-us/contact">support.sonos.com/en-us/contact</a><br>
+[8] Sierra customer story: Sonos · <a href="https://sierra.ai/customers/sonos">sierra.ai/customers/sonos</a><br>
+</div>
+<div class='foot'>Aneesh Khan · aneeshkhan.com · Public pages only. No Sonos or Sierra login, customer data, or private information was used.</div>
+</div></div></body></html>
