@@ -2,12 +2,13 @@
 """Build the standalone personal site (home + three story pages) into this folder.
 
 Public copy rules: no firm iApartments figures (volumes, headcount, internal tool counts), no coworker,
-customer, or vendor names. Contact is LinkedIn only. Push only on his yes.
+customer, or vendor names. Contact is LinkedIn, plus an email link on the home page only. Push only on his yes.
 """
 import os, html, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LINKEDIN = "https://www.linkedin.com/in/aneesh-khan-1820b6b5/"
+EMAIL = "aneesh@aneeshkhan.com"  # shown on the home page only
 HUB = "https://neeshykha.github.io/portfolio/"
 SITE_TITLE = "Aneesh Khan"
 
@@ -329,7 +330,7 @@ def home():
     body = f"""<p class="kicker">Tech Support and AI Ops Lead at iApartments · Atlanta · Ten years in support</p>
 <h1>{head}</h1>
 <p class="lede">iApartments makes smart-apartment technology: locks, thermostats, leak sensors, and the resident app. My team supports the residents and property staff who use it. I hire, train, and coach the agents and run the team day to day.</p>
-<a class="btn" href="{LINKEDIN}">Message me on LinkedIn ↗</a>
+<a class="btn" href="{LINKEDIN}" style="margin-right:14px">Message me on LinkedIn ↗</a> <a href="mailto:{EMAIL}" style="display:inline-block;margin-top:14px;font-weight:600">or email {EMAIL}</a>
 <section class="g"><h2>What I've built this year</h2><div class="tiles">{''.join(res)}</div></section>
 <section class="g"><h2>How I run the team</h2><div class="cols4">{team}</div></section>
 <section class="g"><h2>Work history</h2><ol class="hist">{hist}</ol></section>
