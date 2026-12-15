@@ -33,7 +33,8 @@ jobs:
             './**/*.html'
           fail: true
 
+      # samples/ is built by the work-samples project, not build_site.py, so it's left out here.
       - name: Validate HTML (Nu HTML Checker, errors only)
         run: |
           npm install --no-save --no-audit --no-fund vnu-jar@26.12.12
-          java -jar node_modules/vnu-jar/build/dist/vnu.jar --errors-only --skip-non-html $(git ls-files '*.html')
+          java -jar node_modules/vnu-jar/build/dist/vnu.jar --errors-only --skip-non-html $(git ls-files '*.html' ':!samples/')

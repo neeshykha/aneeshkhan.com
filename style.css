@@ -201,3 +201,4 @@ h1{font-size:26pt;margin-top:0;max-width:none}h1.story{font-size:22pt}h1 em{colo
 .flow .box,.flow .arr{animation:none!important;opacity:1!important}
 main a[href^="http"]::after{content:" (" attr(href) ")";font-weight:400;font-size:9pt;color:#444;word-break:break-all}
 a{color:#000;text-decoration:none}}
+.vt-routing{view-transition-name:story-routing}.vt-help-center{view-transition-name:story-help-center}.vt-case-review{view-transition-name:story-case-review}.vt-launch-hold{view-transition-name:story-launch-hold}

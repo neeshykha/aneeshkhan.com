@@ -237,7 +237,10 @@ def css():
     return (CSS.strip().replace("__SIZE_ADJUST__", f"{FALLBACK['size']:.2f}")
             .replace("__ASCENT__", f"{FALLBACK['ascent']:.2f}").replace("__DESCENT__", f"{FALLBACK['descent']:.2f}")
             .replace("__BOLD_SIZE__", f"{FALLBACK['bold_size']:.2f}").replace("__BOLD_ASCENT__", f"{FALLBACK['bold_ascent']:.2f}")
-            .replace("__BOLD_DESCENT__", f"{FALLBACK['bold_descent']:.2f}") + "\n")
+            .replace("__BOLD_DESCENT__", f"{FALLBACK['bold_descent']:.2f}") + "\n"
+            # a home tile's title and its story's headline share a transition name; kept here because the HTML
+            # validator doesn't know view-transition-name yet and checks inline styles
+            + "".join(f".vt-{slug}{{view-transition-name:story-{slug}}}" for slug in STORIES) + "\n")
 
 
 def e(s):
@@ -343,7 +346,7 @@ def story(s, slug):
     nlink = f' <a href="{s["next_link"][0]}">{e(s["next_link"][1])}</a>' if s.get("next_link") else ""
     live = ('<section class="g"><h2>How it went live</h2><div>' + flow(s['flow2'], label='How it went live') + '</div></section>') if s.get('flow2') else ''
     body = f"""<p class="kicker">{e(s['kicker'])}</p>
-<h1 class="story" style="view-transition-name:story-{slug}">{e(s['title'])}</h1>
+<h1 class="story vt-{slug}">{e(s['title'])}</h1>
 <p class="lede">{e(s['lede'])}</p>
 <section class="g"><h2>How it works</h2><div>{flow(s['flow'], s.get('flow_note', ''))}</div></section>
 {demo}{live}
@@ -551,7 +554,7 @@ def home():
     res = []
     for i, (href, b, rest, safe) in enumerate(HOME_RESULTS):
         cls = "tile dark" if i == 0 else "tile"
-        vt = f' style="view-transition-name:story-{href.strip("/")}"' if href else ""
+        vt = f' class="vt-{href.strip("/")}"' if href else ""
         inner = f"<b{vt}>{e(b)}</b>{e(rest)}<span class=\"safe\">How I kept it safe: {e(safe)}</span>"
         if href:
             res.append(f'<a class="{cls}" href="{href}">{inner}<span class="go">Read how →</span></a>')
