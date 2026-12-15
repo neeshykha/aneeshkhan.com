@@ -109,6 +109,87 @@ p{text-wrap:pretty}
 .accent-case-review{--accent:#b0466f;--accent-strong:#9c3a60;--link:#9c3a60;--tint:rgba(176,70,111,.10)}
 @media (prefers-color-scheme:dark){.accent-help-center{--accent:#e0a84f;--accent-strong:#e0a84f;--link:#e0a84f;--tint:rgba(224,168,79,.14);--dark:#e0a84f}
 .accent-case-review{--accent:#e889ad;--accent-strong:#e889ad;--link:#e889ad;--tint:rgba(232,137,173,.14);--dark:#e889ad}}
+/* Try-it demos (demos/*.js). Each section stays hidden until its script runs, so a reader without JavaScript sees the story only. */
+.demo{--good-bg:rgba(47,107,58,.12);--bad:#9b2c2c;--bad-bg:rgba(155,44,44,.10);--off:#e6d6c6;
+background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px;font-size:16px;line-height:1.5}
+@media (prefers-color-scheme:dark){.demo{--good-bg:rgba(143,209,158,.14);--bad:#f19a9a;--bad-bg:rgba(241,154,154,.12);--off:#4a3a30}}
+.demo *{box-sizing:border-box}
+.demo h3{font-size:22px;line-height:1.15;letter-spacing:-.02em;font-weight:800;margin:0 0 6px}
+.demo h4{margin:0;font-size:16px}
+.demo .d-lede{color:var(--ink-2);margin:0 0 14px;max-width:62ch}
+.demo .d-label{display:block;font-size:14px;color:var(--ink-2);font-weight:600;margin:12px 0 6px}
+.demo button{font:700 15px var(--sans);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.demo button.primary{background:var(--btn);color:var(--btn-ink);border-color:transparent}
+.demo button[disabled]{opacity:.5;cursor:default}
+.demo .d-controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 14px}
+.demo .d-controls label{display:flex;flex-direction:column;font-size:14px;font-weight:600;color:var(--ink-2);min-width:200px}
+.demo input[type=range]{accent-color:var(--accent);width:100%;min-height:32px}
+.demo .d-note{font-size:14px;color:var(--ink-3);margin:12px 0 0}
+.demo .d-takeaway{font-size:17px;font-weight:700;margin:14px 0 0;color:var(--ink)}
+.demo .d-next{margin:10px 0 0}
+.demo .lanes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.demo .lane{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.demo .lane.push{border:2px solid var(--accent)}
+.demo .lane .how{font-size:14px;color:var(--ink-3);margin:2px 0 10px}
+.demo .q{display:flex;flex-wrap:wrap;gap:4px;min-height:34px;align-items:center;padding:6px 8px;border-radius:10px;background:var(--tint);margin-bottom:10px}
+.demo .q .lbl{font-size:13px;font-weight:700;color:var(--ink-2);margin-right:6px}
+.demo .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);display:inline-block}
+.demo .dot.old{background:var(--bad)}
+.demo .qmore{font-size:13px;font-weight:700;color:var(--ink-2)}
+.demo .agents{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.demo .agent{border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center;font-size:13px;font-weight:700;color:var(--ink-2)}
+.demo .agent .slots{display:flex;gap:4px;justify-content:center;margin-top:4px;min-height:14px}
+.demo .agent .slot{width:12px;height:12px;border-radius:50%;border:2px solid var(--line)}
+.demo .agent .slot.busy{background:var(--ink-2);border-color:var(--ink-2)}
+.demo .agent.off{background:var(--off);border-style:dashed}
+.demo .agent.off .slot.busy{background:var(--bad);border-color:var(--bad)}
+.demo .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.demo .stat b{display:block;font-size:30px;line-height:1;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.demo .stat span{font-size:14px;color:var(--ink-3)}
+.demo .clock{font-size:14px;font-weight:700;color:var(--ink-2)}
+.demo .ap{display:grid;grid-template-columns:3fr 2fr;gap:14px}
+.demo .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.demo .cid{font-size:14px;color:var(--ink-3);font-weight:700}
+.demo .ttl{font-size:19px;font-weight:800;line-height:1.2;margin:2px 0 6px}
+.demo .ttl:focus{outline:none}.demo .ttl:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.demo .ctx{font-size:15px;color:var(--ink-2);margin:0 0 10px}
+.demo .drafted{border-left:4px solid var(--accent);background:var(--tint);border-radius:8px;padding:10px 12px;margin:0 0 12px}
+.demo .drafted .kind{font-size:14px;font-weight:700;color:var(--ink-2)}
+.demo .drafted p{margin:4px 0 0}
+.demo .acts{display:flex;flex-wrap:wrap;gap:8px}
+.demo textarea,.demo select{font:16px var(--sans);width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);color:var(--ink);min-height:44px}
+.demo .result{margin-top:12px;border-radius:10px;padding:10px 12px;font-weight:600;font-size:15px}
+.demo .result.good{background:var(--good-bg);color:var(--good)}
+.demo .result.bad{background:var(--bad-bg);color:var(--bad)}
+.demo .sys dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14px}
+.demo .sys dt{color:var(--ink-3)}
+.demo .sys dd{margin:0;font-weight:700}
+.demo .log{list-style:none;margin:10px 0 0;padding:0;font-size:14px;color:var(--ink-2)}
+.demo .log li{padding:5px 0;border-top:1px solid var(--line)}
+.demo .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+.demo .pill.same{background:var(--tint);color:var(--ink-2)}
+.demo .pill.changed{background:var(--good-bg);color:var(--good)}
+.demo .pill.stop{background:var(--bad-bg);color:var(--bad)}
+.demo .gsteps{list-style:none;counter-reset:g;display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 14px;padding:0;font-size:14px;font-weight:600;color:var(--ink-3)}
+.demo .gsteps li{counter-increment:g}.demo .gsteps li::before{content:counter(g) ". "}
+.demo .gsteps li.done{color:var(--good)}.demo .gsteps li.now{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.demo .trows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.demo .trows:focus{outline:none}
+.demo .trow{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--good);border-radius:12px;padding:12px 14px}
+.demo .trow.fail{border-left-color:var(--bad)}
+.demo .thead{font-weight:700;margin-bottom:6px}
+.demo .trow dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:15px}
+.demo .trow dt{color:var(--ink-3);font-weight:600}.demo .trow dd{margin:0;color:var(--ink-2)}
+.demo .tfoot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:8px}
+.demo .tfoot .why{font-size:14px;color:var(--bad);font-weight:600;flex:1 1 200px}
+.demo .tfoot button{margin-left:auto}
+.demo .sent{margin-top:12px;background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
+.demo .sent ul{margin:6px 0 0;padding-left:20px}
+.demo .gate{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px}
+.demo .gate-why{font-weight:700}.demo .gate-why.bad{color:var(--bad)}.demo .gate-why.good{color:var(--good)}
+@media (max-width:720px){.demo{padding:16px}.demo .lanes,.demo .ap{grid-template-columns:1fr}.demo .stat b{font-size:26px}.demo .trow dl{grid-template-columns:1fr}.demo .trow dt{margin-top:4px}}
+.accent-launch-hold{--accent:#2a6f62;--accent-strong:#276b5d;--link:#276b5d;--tint:rgba(42,111,98,.10)}
+@media (prefers-color-scheme:dark){.accent-launch-hold{--accent:#6cc4b0;--accent-strong:#6cc4b0;--link:#6cc4b0;--tint:rgba(108,196,176,.14);--dark:#6cc4b0}}
 /* Page changes: the tile you click grows into the story's headline; the nav holds still. Off under reduced motion. */
 @view-transition{navigation:auto}
 nav.site{view-transition-name:site-nav}
@@ -126,7 +207,7 @@ nav.site{view-transition-name:site-nav}
 @page{margin:14mm}
 :root{--bg:#fff;--card:#fff;--ink:#000;--ink-2:#222;--ink-3:#444;--line:#bbb;--rule:#000;--accent:#000;--accent-strong:#000;--link:#000;--tint:transparent;--dark:#fff;--dark-ink:#000;--dark-ink-2:#222}
 body{font-size:11pt}.wrap{padding:0;max-width:none}
-nav.site,.skip,.copy,.more,.go,.legend{display:none!important}
+nav.site,.skip,.copy,.more,.go,.legend,[data-try]{display:none!important}
 .btn{display:inline;background:none;color:#000;padding:0;border:0;margin:0!important;font-weight:600}
 h1{font-size:26pt;margin-top:0;max-width:none}h1.story{font-size:22pt}h1 em{color:#000}
 .lede{margin-left:0;font-size:12pt}.g{margin-top:14pt;grid-template-columns:1fr 4fr}.g h2{break-after:avoid}
@@ -183,6 +264,11 @@ def updated():
 
 UPDATED = updated()
 
+# A page change that gets cut short (a second click mid-animation) rejects the transition's promises; this keeps
+# that out of the console. It has to run before the page first renders, so it sits in <head>.
+VT_QUIET = ("<script>for(const n of['pageswap','pagereveal'])addEventListener(n,(e)=>{const v=e.viewTransition;"
+            "if(v)for(const k of['ready','finished','updateCallbackDone'])v[k].catch(()=>{})})</script>")
+
 # Chrome and Edge fetch a same-site page when the pointer rests on its link. Prefetch only, so nothing renders
 # or counts a visit until someone actually opens the page.
 PREFETCH = ('<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},'
@@ -206,7 +292,7 @@ def page(title, desc, body, current, depth, path="", base=None, accent="", md=Tr
     body_cls = f' class="accent-{accent}"' if accent else ""
     return external_new_tab(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)}</title><meta name="description" content="{e(desc)}">
+{VT_QUIET}<title>{e(title)}</title><meta name="description" content="{e(desc)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Aneesh Khan">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{SITE}og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
@@ -252,26 +338,29 @@ def flow(boxes, note="", label="How it works"):
 def story(s, slug):
     def ul(items):
         return "<ul>" + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>"
+    demo = (f'<section class="g" data-try hidden><h2>Try it</h2><div class="demo" data-demo="{s["demo"]}"></div></section>'
+            f'<script src="../demos/{s["demo"]}.js" defer></script>\n') if s.get("demo") else ""
+    nlink = f' <a href="{s["next_link"][0]}">{e(s["next_link"][1])}</a>' if s.get("next_link") else ""
     live = ('<section class="g"><h2>How it went live</h2><div>' + flow(s['flow2'], label='How it went live') + '</div></section>') if s.get('flow2') else ''
     body = f"""<p class="kicker">{e(s['kicker'])}</p>
 <h1 class="story" style="view-transition-name:story-{slug}">{e(s['title'])}</h1>
 <p class="lede">{e(s['lede'])}</p>
 <section class="g"><h2>How it works</h2><div>{flow(s['flow'], s.get('flow_note', ''))}</div></section>
-{live}
+{demo}{live}
 <section class="g"><h2>The work</h2><div class="tiles story-tiles">
 <div class="tile dark"><h3 style="color:var(--dark-ink)">Before</h3><p style="margin:0">{e(s['before'])}</p></div>
 <div class="tile"><h3>What I built</h3>{ul(s['built'])}</div>
 <div class="tile changed"><h3>What changed</h3>{ul(s['changed'])}</div>
 <div class="tile"><h3>How I kept it safe</h3>{ul(s['safe'])}</div>
 </div></section>
-<section class="g"><h2>Next</h2><p class="next">{e(s['next'])}</p></section>
+<section class="g"><h2>Next</h2><p class="next">{e(s['next'])}{nlink}</p></section>
 <div class="more">{''.join(f'<a href="../{h}">{e(l)}</a>' for h, l in s['more'])}</div>"""
-    return page(f"{s['title']} · Aneesh Khan", s["lede"], body, s["nav"], 1, f"{slug}/", accent=slug if slug != "routing" else "")
+    return page(f"{s['title']} · Aneesh Khan", s["lede"], body, s["nav"], 1, f"{slug}/", accent=slug if slug != "routing" else "")  # routing keeps the site's terracotta
 
 
 STORIES = {
     "routing": dict(
-        nav="Routing", kicker="Salesforce Omni-Channel · Tier 1 support · 2026",
+        nav="Routing", kicker="Salesforce Omni-Channel · Tier 1 support · 2026", demo="routing",
         title="Routing that doesn't wait on a person",
         lede="How I moved our Tier 1 team from picking cases out of a shared queue to Salesforce pushing each new case to whoever's free.",
         flow=[("New case", "email, phone, or text", False),
@@ -322,7 +411,7 @@ STORIES = {
         next="Let phone readership numbers decide whether to move the site to the newer framework, which loaded articles about three times faster in my test.",
         more=[("routing/", "Routing that doesn't wait on a person"), ("case-review/", "Next: a daily review of every stuck case")]),
     "case-review": dict(
-        nav="Case review", kicker="Claude Code · Salesforce, Jira, Slack · 2026",
+        nav="Case review", kicker="Claude Code · Salesforce, Jira, Slack · 2026", demo="approval",
         title="A daily review of every stuck case",
         lede="How I replaced a weekly sweep of escalated cases with an AI-drafted review three times a weekday, where I approve every change.",
         flow=[("Salesforce, Jira, Slack", "every escalated, waiting, or pending case", False),
@@ -344,7 +433,29 @@ STORIES = {
               "A scope check keeps findings about a whole property from going to a single customer.",
               "Reads go through a read-only Salesforce connector; writes run only through approved scripts."],
         next="Feed it the nightly call transcripts, so a claim about what was said on a call can be checked before a reply goes out.",
-        more=[("routing/", "Routing that doesn't wait on a person"), ("help-center/", "A help center the AI agent can answer from")]),
+        more=[("routing/", "Routing that doesn't wait on a person"), ("launch-hold/", "Next: a launch that waited for my tests")]),
+    # Every line here comes from the home tile and the "Test the AI agent the way a resident would" note. No vendor name.
+    "launch-hold": dict(
+        nav="", kicker="AI email agent · Vendor launch · 2026", demo="gate",
+        title="A launch that waited for my tests",
+        lede="How I tested an AI vendor's email agent with emails written the way residents write, and why I recommended holding its launch.",
+        flow=[("Test emails", "written the way residents and property staff write", False),
+              ("Agent replies", "test traffic only", False),
+              ("Graded twice", "in Salesforce and in the vendor's log", False),
+              ("My go or hold call", "against our escalation policy", True)],
+        flow_note="Each test checks what the agent said against what it did. A reply that says a person has the case, with no handoff behind it, fails.",
+        before="The vendor's demo checked each reply on its own. It couldn't show whether the agent did what its reply said, like passing a case to a person.",
+        built=["Test emails written the way residents and property staff actually write, including replies to old threads.",
+               "A grade for each one in two places, the case in Salesforce and the vendor's own log, against our escalation policy.",
+               "A check of what the agent did against what it told the person."],
+        changed=["The replies read well, but the tests showed the agent telling people it had passed them to a person when no handoff had happened.",
+                 "I recommended holding the launch, and the vendor took on every fix I asked for before we went further.",
+                 "I now grade every reply against what the agent actually did."],
+        safe=["Test traffic only, with each result checked in Salesforce and in the vendor's own log.",
+              "Grading compared each reply with the agent's actions, so a well-written reply couldn't pass on its own."],
+        next="I've published an open-source version of these checks, with a made-up company and a synthetic agent.",
+        next_link=("https://github.com/neeshykha/vendor-agent-uat-kit", "See vendor-agent-uat-kit ↗"),
+        more=[("case-review/", "A daily review of every stuck case"), ("routing/", "Routing that doesn't wait on a person")]),
 }
 
 HOME_RESULTS = [
@@ -357,7 +468,7 @@ HOME_RESULTS = [
     ("case-review/", "Every stuck case gets reviewed three times a weekday",
      "A Claude workflow drafts the next step for each escalated case, so my time goes to the ones that need judgment.",
      "Nothing changes in Salesforce until I approve it, and every write is logged."),
-    ("", "An AI vendor's email launch waited until it passed my tests",
+    ("launch-hold/", "An AI vendor's email launch waited until it passed my tests",
      "Scripted test emails showed the agent missing handoffs, so I recommended holding the launch, and the vendor took on every fix I asked for.",
      "Test traffic only, each result checked in Salesforce and in the vendor's own log."),
 ]
@@ -524,7 +635,8 @@ def md_story(s):
     out += ["", "## Before", "", s["before"]]
     for key, h in (("built", "What I built"), ("changed", "What changed"), ("safe", "How I kept it safe")):
         out += ["", f"## {h}", ""] + [f"- {x}" for x in s[key]]
-    out += ["", "## Next", "", s["next"], "", md_contact()]
+    nl = f" [{s['next_link'][1].rstrip(' ↗')}]({s['next_link'][0]})" if s.get("next_link") else ""
+    out += ["", "## Next", "", s["next"] + nl, "", md_contact()]
     return "\n".join(out) + "\n"
 
 

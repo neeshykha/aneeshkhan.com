@@ -94,6 +94,87 @@ p{text-wrap:pretty}
 .accent-case-review{--accent:#b0466f;--accent-strong:#9c3a60;--link:#9c3a60;--tint:rgba(176,70,111,.10)}
 @media (prefers-color-scheme:dark){.accent-help-center{--accent:#e0a84f;--accent-strong:#e0a84f;--link:#e0a84f;--tint:rgba(224,168,79,.14);--dark:#e0a84f}
 .accent-case-review{--accent:#e889ad;--accent-strong:#e889ad;--link:#e889ad;--tint:rgba(232,137,173,.14);--dark:#e889ad}}
+/* Try-it demos (demos/*.js). Each section stays hidden until its script runs, so a reader without JavaScript sees the story only. */
+.demo{--good-bg:rgba(47,107,58,.12);--bad:#9b2c2c;--bad-bg:rgba(155,44,44,.10);--off:#e6d6c6;
+background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px;font-size:16px;line-height:1.5}
+@media (prefers-color-scheme:dark){.demo{--good-bg:rgba(143,209,158,.14);--bad:#f19a9a;--bad-bg:rgba(241,154,154,.12);--off:#4a3a30}}
+.demo *{box-sizing:border-box}
+.demo h3{font-size:22px;line-height:1.15;letter-spacing:-.02em;font-weight:800;margin:0 0 6px}
+.demo h4{margin:0;font-size:16px}
+.demo .d-lede{color:var(--ink-2);margin:0 0 14px;max-width:62ch}
+.demo .d-label{display:block;font-size:14px;color:var(--ink-2);font-weight:600;margin:12px 0 6px}
+.demo button{font:700 15px var(--sans);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.demo button.primary{background:var(--btn);color:var(--btn-ink);border-color:transparent}
+.demo button[disabled]{opacity:.5;cursor:default}
+.demo .d-controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 14px}
+.demo .d-controls label{display:flex;flex-direction:column;font-size:14px;font-weight:600;color:var(--ink-2);min-width:200px}
+.demo input[type=range]{accent-color:var(--accent);width:100%;min-height:32px}
+.demo .d-note{font-size:14px;color:var(--ink-3);margin:12px 0 0}
+.demo .d-takeaway{font-size:17px;font-weight:700;margin:14px 0 0;color:var(--ink)}
+.demo .d-next{margin:10px 0 0}
+.demo .lanes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.demo .lane{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.demo .lane.push{border:2px solid var(--accent)}
+.demo .lane .how{font-size:14px;color:var(--ink-3);margin:2px 0 10px}
+.demo .q{display:flex;flex-wrap:wrap;gap:4px;min-height:34px;align-items:center;padding:6px 8px;border-radius:10px;background:var(--tint);margin-bottom:10px}
+.demo .q .lbl{font-size:13px;font-weight:700;color:var(--ink-2);margin-right:6px}
+.demo .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);display:inline-block}
+.demo .dot.old{background:var(--bad)}
+.demo .qmore{font-size:13px;font-weight:700;color:var(--ink-2)}
+.demo .agents{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.demo .agent{border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center;font-size:13px;font-weight:700;color:var(--ink-2)}
+.demo .agent .slots{display:flex;gap:4px;justify-content:center;margin-top:4px;min-height:14px}
+.demo .agent .slot{width:12px;height:12px;border-radius:50%;border:2px solid var(--line)}
+.demo .agent .slot.busy{background:var(--ink-2);border-color:var(--ink-2)}
+.demo .agent.off{background:var(--off);border-style:dashed}
+.demo .agent.off .slot.busy{background:var(--bad);border-color:var(--bad)}
+.demo .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.demo .stat b{display:block;font-size:30px;line-height:1;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.demo .stat span{font-size:14px;color:var(--ink-3)}
+.demo .clock{font-size:14px;font-weight:700;color:var(--ink-2)}
+.demo .ap{display:grid;grid-template-columns:3fr 2fr;gap:14px}
+.demo .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.demo .cid{font-size:14px;color:var(--ink-3);font-weight:700}
+.demo .ttl{font-size:19px;font-weight:800;line-height:1.2;margin:2px 0 6px}
+.demo .ttl:focus{outline:none}.demo .ttl:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.demo .ctx{font-size:15px;color:var(--ink-2);margin:0 0 10px}
+.demo .drafted{border-left:4px solid var(--accent);background:var(--tint);border-radius:8px;padding:10px 12px;margin:0 0 12px}
+.demo .drafted .kind{font-size:14px;font-weight:700;color:var(--ink-2)}
+.demo .drafted p{margin:4px 0 0}
+.demo .acts{display:flex;flex-wrap:wrap;gap:8px}
+.demo textarea,.demo select{font:16px var(--sans);width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);color:var(--ink);min-height:44px}
+.demo .result{margin-top:12px;border-radius:10px;padding:10px 12px;font-weight:600;font-size:15px}
+.demo .result.good{background:var(--good-bg);color:var(--good)}
+.demo .result.bad{background:var(--bad-bg);color:var(--bad)}
+.demo .sys dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14px}
+.demo .sys dt{color:var(--ink-3)}
+.demo .sys dd{margin:0;font-weight:700}
+.demo .log{list-style:none;margin:10px 0 0;padding:0;font-size:14px;color:var(--ink-2)}
+.demo .log li{padding:5px 0;border-top:1px solid var(--line)}
+.demo .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+.demo .pill.same{background:var(--tint);color:var(--ink-2)}
+.demo .pill.changed{background:var(--good-bg);color:var(--good)}
+.demo .pill.stop{background:var(--bad-bg);color:var(--bad)}
+.demo .gsteps{list-style:none;counter-reset:g;display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 14px;padding:0;font-size:14px;font-weight:600;color:var(--ink-3)}
+.demo .gsteps li{counter-increment:g}.demo .gsteps li::before{content:counter(g) ". "}
+.demo .gsteps li.done{color:var(--good)}.demo .gsteps li.now{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.demo .trows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.demo .trows:focus{outline:none}
+.demo .trow{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--good);border-radius:12px;padding:12px 14px}
+.demo .trow.fail{border-left-color:var(--bad)}
+.demo .thead{font-weight:700;margin-bottom:6px}
+.demo .trow dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:15px}
+.demo .trow dt{color:var(--ink-3);font-weight:600}.demo .trow dd{margin:0;color:var(--ink-2)}
+.demo .tfoot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:8px}
+.demo .tfoot .why{font-size:14px;color:var(--bad);font-weight:600;flex:1 1 200px}
+.demo .tfoot button{margin-left:auto}
+.demo .sent{margin-top:12px;background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
+.demo .sent ul{margin:6px 0 0;padding-left:20px}
+.demo .gate{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px}
+.demo .gate-why{font-weight:700}.demo .gate-why.bad{color:var(--bad)}.demo .gate-why.good{color:var(--good)}
+@media (max-width:720px){.demo{padding:16px}.demo .lanes,.demo .ap{grid-template-columns:1fr}.demo .stat b{font-size:26px}.demo .trow dl{grid-template-columns:1fr}.demo .trow dt{margin-top:4px}}
+.accent-launch-hold{--accent:#2a6f62;--accent-strong:#276b5d;--link:#276b5d;--tint:rgba(42,111,98,.10)}
+@media (prefers-color-scheme:dark){.accent-launch-hold{--accent:#6cc4b0;--accent-strong:#6cc4b0;--link:#6cc4b0;--tint:rgba(108,196,176,.14);--dark:#6cc4b0}}
 /* Page changes: the tile you click grows into the story's headline; the nav holds still. Off under reduced motion. */
 @view-transition{navigation:auto}
 nav.site{view-transition-name:site-nav}
@@ -111,7 +192,7 @@ nav.site{view-transition-name:site-nav}
 @page{margin:14mm}
 :root{--bg:#fff;--card:#fff;--ink:#000;--ink-2:#222;--ink-3:#444;--line:#bbb;--rule:#000;--accent:#000;--accent-strong:#000;--link:#000;--tint:transparent;--dark:#fff;--dark-ink:#000;--dark-ink-2:#222}
 body{font-size:11pt}.wrap{padding:0;max-width:none}
-nav.site,.skip,.copy,.more,.go,.legend{display:none!important}
+nav.site,.skip,.copy,.more,.go,.legend,[data-try]{display:none!important}
 .btn{display:inline;background:none;color:#000;padding:0;border:0;margin:0!important;font-weight:600}
 h1{font-size:26pt;margin-top:0;max-width:none}h1.story{font-size:22pt}h1 em{color:#000}
 .lede{margin-left:0;font-size:12pt}.g{margin-top:14pt;grid-template-columns:1fr 4fr}.g h2{break-after:avoid}

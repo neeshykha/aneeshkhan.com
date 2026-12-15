@@ -13,7 +13,7 @@ Contact: [LinkedIn](https://www.linkedin.com/in/aneesh-khan-1820b6b5/) or aneesh
 - **New cases reach an agent in seconds instead of minutes.** I moved our Tier 1 team to push routing in Salesforce, so nobody hands out cases by hand anymore. How I kept it safe: Tested in the sandbox with a two-agent pilot first, with a one-deploy rollback ready. [Read how](https://aneeshkhan.com/routing/index.md)
 - **Every public help article can now be read by our AI agent.** I rebuilt the knowledge base it answers from, so residents get answers the agent couldn't give before. How I kept it safe: Every article approved by hand, with a one-command rollback on each release. [Read how](https://aneeshkhan.com/help-center/index.md)
 - **Every stuck case gets reviewed three times a weekday.** A Claude workflow drafts the next step for each escalated case, so my time goes to the ones that need judgment. How I kept it safe: Nothing changes in Salesforce until I approve it, and every write is logged. [Read how](https://aneeshkhan.com/case-review/index.md)
-- **An AI vendor's email launch waited until it passed my tests.** Scripted test emails showed the agent missing handoffs, so I recommended holding the launch, and the vendor took on every fix I asked for. How I kept it safe: Test traffic only, each result checked in Salesforce and in the vendor's own log.
+- **An AI vendor's email launch waited until it passed my tests.** Scripted test emails showed the agent missing handoffs, so I recommended holding the launch, and the vendor took on every fix I asked for. How I kept it safe: Test traffic only, each result checked in Salesforce and in the vendor's own log. [Read how](https://aneeshkhan.com/launch-hold/index.md)
 
 ## Lately (updated December 2026)
 
