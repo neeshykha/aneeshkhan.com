@@ -570,7 +570,7 @@ def home():
     body = f"""<p class="kicker">{e(HOME_KICKER)}</p>
 <h1>{head}</h1>
 <p class="lede">{e(HOME_LEDE)}</p>
-<a class="btn" href="{LINKEDIN}" style="margin-right:14px">Message me on LinkedIn ↗</a> <a href="mailto:{EMAIL}" style="display:inline-block;margin-top:14px;font-weight:600">or email {EMAIL}</a><button class="copy" type="button" data-copy="{EMAIL}" hidden>Copy</button><span class="sr" aria-live="polite" data-copied></span>{COPY_JS}
+<a class="btn" href="{LINKEDIN}" style="margin-right:14px">Message me on LinkedIn ↗</a> <a href="mailto:{EMAIL}" style="display:inline-block;margin-top:14px;font-weight:600">or email {EMAIL}</a><button class="copy" type="button" data-copy="{EMAIL}" aria-label="Copy email address" hidden>Copy</button><span class="sr" aria-live="polite" data-copied></span>{COPY_JS}
 <section class="g"><h2>What I've built this year</h2><div class="tiles">{''.join(res)}</div></section>
 {lately}
 <section class="g"><h2>How I run the team</h2><div class="cols4">{team}</div></section>
