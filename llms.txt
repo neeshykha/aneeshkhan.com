@@ -1,0 +1,18 @@
+# Aneesh Khan
+
+> I run a support team across three countries and build the AI and Salesforce tools it works with. Tech Support and AI Ops Lead in Atlanta.
+
+Every page on this site has a plain-text copy at index.md beside it.
+
+## Pages
+
+- [Home](https://aneeshkhan.com/index.md): role, results, how I run the team, work history, and contact
+- [Routing that doesn't wait on a person](https://aneeshkhan.com/routing/index.md): How I moved our Tier 1 team from picking cases out of a shared queue to Salesforce pushing each new case to whoever's free.
+- [A help center our AI agent can answer from](https://aneeshkhan.com/help-center/index.md): How I rebuilt the knowledge base behind our AI support agent and our public help site over a few days of releases.
+- [A daily review of every stuck case](https://aneeshkhan.com/case-review/index.md): How I replaced a weekly sweep of escalated cases with an AI-drafted review three times a weekday, where I approve every change.
+
+## Notes
+
+- [Test the AI agent the way a resident would](https://aneeshkhan.com/notes/test-like-a-resident/index.md)
+- [I measured my own dashboard and cut it to a dot](https://aneeshkhan.com/notes/measure-your-own-tools/index.md)
+- [Every write waits for my yes](https://aneeshkhan.com/notes/every-write-waits/index.md)

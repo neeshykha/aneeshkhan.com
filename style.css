@@ -85,3 +85,38 @@ footer{margin-top:64px;padding-top:14px;border-top:1px solid var(--rule);font-si
 @media (max-width:820px){.wrap{padding:0 20px 56px}h1{font-size:44px}h1.story{font-size:38px}.lede,.btn{margin-left:0}
 .g{grid-template-columns:1fr;gap:12px;margin-top:44px}.hist li{grid-template-columns:1fr;gap:4px}.tiles,.cols4,.cols3{grid-template-columns:1fr}
 .flow{flex-direction:column}.flow .box{flex:0 0 auto}.flow .arr{transform:rotate(90deg);align-self:flex-start;margin-left:16px}}
+p{text-wrap:pretty}
+.copy{font:600 14px var(--sans);background:none;color:var(--link);border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin-left:8px;cursor:pointer;vertical-align:1px;min-height:32px}
+.copy[data-done]{color:var(--good)}
+@media (max-width:820px){.copy{min-height:44px;padding:0 16px}}
+/* Story accents: routing keeps terracotta; help center is ochre, case review is berry. Each pair passes 4.5:1 for links. */
+.accent-help-center{--accent:#b7791f;--accent-strong:#946016;--link:#946016;--tint:rgba(183,121,31,.12)}
+.accent-case-review{--accent:#b0466f;--accent-strong:#9c3a60;--link:#9c3a60;--tint:rgba(176,70,111,.10)}
+@media (prefers-color-scheme:dark){.accent-help-center{--accent:#e0a84f;--accent-strong:#e0a84f;--link:#e0a84f;--tint:rgba(224,168,79,.14);--dark:#e0a84f}
+.accent-case-review{--accent:#e889ad;--accent-strong:#e889ad;--link:#e889ad;--tint:rgba(232,137,173,.14);--dark:#e889ad}}
+/* Page changes: the tile you click grows into the story's headline; the nav holds still. Off under reduced motion. */
+@view-transition{navigation:auto}
+nav.site{view-transition-name:site-nav}
+@media (prefers-reduced-motion:no-preference){::view-transition-group(*){animation-duration:.4s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* Flow steps rise in one after another as the diagram scrolls into view, where supported and wanted. */
+@keyframes rise{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+.flow .box,.flow .arr{animation:rise linear both;animation-timeline:view()}
+.flow li:nth-child(1){animation-range:entry 0% entry 50%}.flow li:nth-child(2),.flow li:nth-child(3){animation-range:entry 10% entry 60%}
+.flow li:nth-child(4),.flow li:nth-child(5){animation-range:entry 20% entry 70%}.flow li:nth-child(6),.flow li:nth-child(7){animation-range:entry 30% entry 80%}
+.flow li:nth-child(n+8){animation-range:entry 40% entry 90%}}}
+/* Printing the home page gives a plain resume: no nav or buttons, black on white, outside links spelled out. */
+@media print{
+@page{margin:14mm}
+:root{--bg:#fff;--card:#fff;--ink:#000;--ink-2:#222;--ink-3:#444;--line:#bbb;--rule:#000;--accent:#000;--accent-strong:#000;--link:#000;--tint:transparent;--dark:#fff;--dark-ink:#000;--dark-ink-2:#222}
+body{font-size:11pt}.wrap{padding:0;max-width:none}
+nav.site,.skip,.copy,.more,.go,.legend{display:none!important}
+.btn{display:inline;background:none;color:#000;padding:0;border:0;margin:0!important;font-weight:600}
+h1{font-size:26pt;margin-top:0;max-width:none}h1.story{font-size:22pt}h1 em{color:#000}
+.lede{margin-left:0;font-size:12pt}.g{margin-top:14pt;grid-template-columns:1fr 4fr}.g h2{break-after:avoid}
+.tile,.tile.dark{background:#fff;border:1px solid #999;color:#222;break-inside:avoid}.tile.dark b{color:#000}
+.hist li,.notes li,.lately li{break-inside:avoid}
+.flow .box,.flow .arr{animation:none!important;opacity:1!important}
+main a[href^="http"]::after{content:" (" attr(href) ")";font-weight:400;font-size:9pt;color:#444;word-break:break-all}
+a{color:#000;text-decoration:none}}

@@ -4,7 +4,7 @@
 Public copy rules: no firm iApartments figures (volumes, headcount, internal tool counts), no coworker,
 customer, or vendor names. Contact is LinkedIn, plus an email link on the home page only. Push only on his yes.
 """
-import os, html, re
+import os, html, re, subprocess, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LINKEDIN = "https://www.linkedin.com/in/aneesh-khan-1820b6b5/"
@@ -100,6 +100,41 @@ footer{margin-top:64px;padding-top:14px;border-top:1px solid var(--rule);font-si
 @media (max-width:820px){.wrap{padding:0 20px 56px}h1{font-size:44px}h1.story{font-size:38px}.lede,.btn{margin-left:0}
 .g{grid-template-columns:1fr;gap:12px;margin-top:44px}.hist li{grid-template-columns:1fr;gap:4px}.tiles,.cols4,.cols3{grid-template-columns:1fr}
 .flow{flex-direction:column}.flow .box{flex:0 0 auto}.flow .arr{transform:rotate(90deg);align-self:flex-start;margin-left:16px}}
+p{text-wrap:pretty}
+.copy{font:600 14px var(--sans);background:none;color:var(--link);border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin-left:8px;cursor:pointer;vertical-align:1px;min-height:32px}
+.copy[data-done]{color:var(--good)}
+@media (max-width:820px){.copy{min-height:44px;padding:0 16px}}
+/* Story accents: routing keeps terracotta; help center is ochre, case review is berry. Each pair passes 4.5:1 for links. */
+.accent-help-center{--accent:#b7791f;--accent-strong:#946016;--link:#946016;--tint:rgba(183,121,31,.12)}
+.accent-case-review{--accent:#b0466f;--accent-strong:#9c3a60;--link:#9c3a60;--tint:rgba(176,70,111,.10)}
+@media (prefers-color-scheme:dark){.accent-help-center{--accent:#e0a84f;--accent-strong:#e0a84f;--link:#e0a84f;--tint:rgba(224,168,79,.14);--dark:#e0a84f}
+.accent-case-review{--accent:#e889ad;--accent-strong:#e889ad;--link:#e889ad;--tint:rgba(232,137,173,.14);--dark:#e889ad}}
+/* Page changes: the tile you click grows into the story's headline; the nav holds still. Off under reduced motion. */
+@view-transition{navigation:auto}
+nav.site{view-transition-name:site-nav}
+@media (prefers-reduced-motion:no-preference){::view-transition-group(*){animation-duration:.4s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* Flow steps rise in one after another as the diagram scrolls into view, where supported and wanted. */
+@keyframes rise{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+.flow .box,.flow .arr{animation:rise linear both;animation-timeline:view()}
+.flow li:nth-child(1){animation-range:entry 0% entry 50%}.flow li:nth-child(2),.flow li:nth-child(3){animation-range:entry 10% entry 60%}
+.flow li:nth-child(4),.flow li:nth-child(5){animation-range:entry 20% entry 70%}.flow li:nth-child(6),.flow li:nth-child(7){animation-range:entry 30% entry 80%}
+.flow li:nth-child(n+8){animation-range:entry 40% entry 90%}}}
+/* Printing the home page gives a plain resume: no nav or buttons, black on white, outside links spelled out. */
+@media print{
+@page{margin:14mm}
+:root{--bg:#fff;--card:#fff;--ink:#000;--ink-2:#222;--ink-3:#444;--line:#bbb;--rule:#000;--accent:#000;--accent-strong:#000;--link:#000;--tint:transparent;--dark:#fff;--dark-ink:#000;--dark-ink-2:#222}
+body{font-size:11pt}.wrap{padding:0;max-width:none}
+nav.site,.skip,.copy,.more,.go,.legend{display:none!important}
+.btn{display:inline;background:none;color:#000;padding:0;border:0;margin:0!important;font-weight:600}
+h1{font-size:26pt;margin-top:0;max-width:none}h1.story{font-size:22pt}h1 em{color:#000}
+.lede{margin-left:0;font-size:12pt}.g{margin-top:14pt;grid-template-columns:1fr 4fr}.g h2{break-after:avoid}
+.tile,.tile.dark{background:#fff;border:1px solid #999;color:#222;break-inside:avoid}.tile.dark b{color:#000}
+.hist li,.notes li,.lately li{break-inside:avoid}
+.flow .box,.flow .arr{animation:none!important;opacity:1!important}
+main a[href^="http"]::after{content:" (" attr(href) ")";font-weight:400;font-size:9pt;color:#444;word-break:break-all}
+a{color:#000;text-decoration:none}}
 """
 
 # Icons are files at the root (favicon.svg, favicon.ico, apple-touch-icon.png), made by make_icons.py.
@@ -134,7 +169,27 @@ PAGES = [("index.html", "Home"), ("routing/", "Routing"), ("help-center/", "Help
 SITE = "https://aneeshkhan.com/"
 
 
-def page(title, desc, body, current, depth, path="", base=None):
+def updated():
+    """The date of the last content change: today while build_site.py has uncommitted edits, otherwise the date
+    of the last commit that touched it. A rebuild with no changes doesn't move it."""
+    def git(*a):
+        return subprocess.run(["git", *a], cwd=HERE, capture_output=True, text=True).stdout.strip()
+    day = datetime.date.today() if git("status", "--porcelain", "--", "build_site.py") else None
+    if day is None:
+        stamp = git("log", "-1", "--format=%cs", "--", "build_site.py")
+        day = datetime.date.fromisoformat(stamp) if stamp else datetime.date.today()
+    return f"{day:%B} {day.day}, {day.year}"
+
+
+UPDATED = updated()
+
+# Chrome and Edge fetch a same-site page when the pointer rests on its link. Prefetch only, so nothing renders
+# or counts a visit until someone actually opens the page.
+PREFETCH = ('<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},'
+            '{"not":{"href_matches":"/samples/*"}}]},"eagerness":"moderate"}]}</script>')
+
+
+def page(title, desc, body, current, depth, path="", base=None, accent="", md=True):
     """base overrides the relative prefix; 404.html uses "/" because GitHub serves it at any depth.
     path=None leaves out the canonical and og:url (the 404 page has no address of its own)."""
     up = base if base is not None else "../" * depth
@@ -146,6 +201,8 @@ def page(title, desc, body, current, depth, path="", base=None):
            + f'<a href="{LINKEDIN}">LinkedIn ↗</a></nav>')
     where = (f'<meta property="og:url" content="{SITE}{path}"><link rel="canonical" href="{SITE}{path}">') if path is not None else ""
     counter = GC_TAG.format(code=GOATCOUNTER) if GOATCOUNTER else ""
+    twin = '<link rel="alternate" type="text/markdown" href="index.md">' if md else ""
+    body_cls = f' class="accent-{accent}"' if accent else ""
     return external_new_tab(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
@@ -158,12 +215,12 @@ def page(title, desc, body, current, depth, path="", base=None):
 <link rel="preload" href="{up}fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="{up}favicon.ico" sizes="32x32"><link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
-<link rel="stylesheet" href="{up}style.css">{counter}</head>
-<body><a class="skip" href="#main">Skip to content</a><div class="wrap">{nav}
+<link rel="stylesheet" href="{up}style.css">{twin}{PREFETCH}{counter}</head>
+<body{body_cls}><a class="skip" href="#main">Skip to content</a><div class="wrap">{nav}
 <main id="main">
 {body}
 </main>
-<footer>Aneesh Khan · Atlanta · <a href="{LINKEDIN}">Message me on LinkedIn ↗</a> · <a href="{HUB}">Open-source tools I've built ↗</a></footer>
+<footer>Aneesh Khan · Atlanta · <a href="{LINKEDIN}">Message me on LinkedIn ↗</a> · <a href="{HUB}">Open-source tools I've built ↗</a> · Updated {UPDATED}</footer>
 </div></body></html>
 """)
 
@@ -196,7 +253,7 @@ def story(s, slug):
         return "<ul>" + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>"
     live = ('<section class="g"><h2>How it went live</h2><div>' + flow(s['flow2'], label='How it went live') + '</div></section>') if s.get('flow2') else ''
     body = f"""<p class="kicker">{e(s['kicker'])}</p>
-<h1 class="story">{e(s['title'])}</h1>
+<h1 class="story" style="view-transition-name:story-{slug}">{e(s['title'])}</h1>
 <p class="lede">{e(s['lede'])}</p>
 <section class="g"><h2>How it works</h2><div>{flow(s['flow'], s.get('flow_note', ''))}</div></section>
 {live}
@@ -208,7 +265,7 @@ def story(s, slug):
 </div></section>
 <section class="g"><h2>Next</h2><p class="next">{e(s['next'])}</p></section>
 <div class="more">{''.join(f'<a href="../{h}">{e(l)}</a>' for h, l in s['more'])}</div>"""
-    return page(f"{s['title']} · Aneesh Khan", s["lede"], body, s["nav"], 1, f"{slug}/")
+    return page(f"{s['title']} · Aneesh Khan", s["lede"], body, s["nav"], 1, f"{slug}/", accent=slug if slug != "routing" else "")
 
 
 STORIES = {
@@ -341,6 +398,16 @@ NOTES = [
                "When I correct one, the correction can become a test, so the same mistake gets caught before the next version ships. That suite has already caught a bug that would have sent the team a placeholder instead of a ticket number. The approval step is why I trust it with real cases."]),
 ]
 
+COPY_JS = ("<script>function copyText(t){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');"
+           "a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let ok=false;"
+           "try{ok=document.execCommand('copy')}catch(x){}a.remove();return ok}"
+           "document.querySelectorAll('[data-copy]').forEach((b)=>{b.hidden=false;b.onclick=async()=>{let ok=true;"
+           "try{await navigator.clipboard.writeText(b.dataset.copy)}catch(x){ok=copyText(b.dataset.copy)}"
+           "const s=b.nextElementSibling;b.textContent=ok?'Copied':'Press Cmd+C';if(ok)b.dataset.done='';"
+           "if(s)s.textContent=ok?'Email address copied':'';"
+           "if(!ok){const r=document.createRange();r.selectNodeContents(b.previousElementSibling);getSelection().removeAllRanges();getSelection().addRange(r)}"
+           "setTimeout(()=>{b.textContent='Copy';delete b.dataset.done;if(s)s.textContent=''},2500)}})</script>")
+
 # Recently shipped work, refreshed monthly after the Tuesday 1:1 (his picks, Dec 4, 2026).
 # Shipped work only; no firm company figures; no coworker, customer, or vendor names;
 # nothing that describes an internal gap that's still open.
@@ -360,11 +427,20 @@ STEPS = [
 ]
 
 
+HOME_KICKER = "Tech Support and AI Ops Lead at iApartments · Atlanta · Ten years in support"
+HOME_HEAD = "I run a support team across three countries and build the AI and Salesforce tools it works with."
+HOME_LEDE = ("iApartments makes smart-apartment technology: locks, thermostats, leak sensors, and the resident app. "
+             "My team supports the residents and property staff who use it. I hire, train, and coach the agents and run the team day to day.")
+HOME_TOOLS_LINE = ("I also publish the tools that come out of this work, from an AI-readiness grader for help articles "
+                   "to a read-only Salesforce connector for AI agents.")
+
+
 def home():
     res = []
     for i, (href, b, rest, safe) in enumerate(HOME_RESULTS):
         cls = "tile dark" if i == 0 else "tile"
-        inner = f"<b>{e(b)}</b>{e(rest)}<span class=\"safe\">How I kept it safe: {e(safe)}</span>"
+        vt = f' style="view-transition-name:story-{href.strip("/")}"' if href else ""
+        inner = f"<b{vt}>{e(b)}</b>{e(rest)}<span class=\"safe\">How I kept it safe: {e(safe)}</span>"
         if href:
             res.append(f'<a class="{cls}" href="{href}">{inner}<span class="go">Read how →</span></a>')
         else:
@@ -378,18 +454,18 @@ def home():
     lately = (f'<section class="g"><h2>Lately{DRAFT}</h2><div><p class="lately-when">Updated {e(LATELY["month"])}</p>'
               f'<ul class="lately">{lately_items}</ul></div></section>') if LATELY["lines"] else ""
     notes = "".join(f'<li><a href="notes/{n["slug"]}/">{e(n["title"])}</a>{DRAFT}<small>{e(n["date"])}</small></li>' for n in NOTES)
-    head = "I run a support team across three countries and build the <em>AI and Salesforce tools</em> it works with."
-    body = f"""<p class="kicker">Tech Support and AI Ops Lead at iApartments · Atlanta · Ten years in support</p>
+    head = HOME_HEAD.replace("AI and Salesforce tools", "<em>AI and Salesforce tools</em>")
+    body = f"""<p class="kicker">{e(HOME_KICKER)}</p>
 <h1>{head}</h1>
-<p class="lede">iApartments makes smart-apartment technology: locks, thermostats, leak sensors, and the resident app. My team supports the residents and property staff who use it. I hire, train, and coach the agents and run the team day to day.</p>
-<a class="btn" href="{LINKEDIN}" style="margin-right:14px">Message me on LinkedIn ↗</a> <a href="mailto:{EMAIL}" style="display:inline-block;margin-top:14px;font-weight:600">or email {EMAIL}</a>
+<p class="lede">{e(HOME_LEDE)}</p>
+<a class="btn" href="{LINKEDIN}" style="margin-right:14px">Message me on LinkedIn ↗</a> <a href="mailto:{EMAIL}" style="display:inline-block;margin-top:14px;font-weight:600">or email {EMAIL}</a><button class="copy" type="button" data-copy="{EMAIL}" hidden>Copy</button><span class="sr" aria-live="polite" data-copied></span>{COPY_JS}
 <section class="g"><h2>What I've built this year</h2><div class="tiles">{''.join(res)}</div></section>
 {lately}
 <section class="g"><h2>How I run the team</h2><div class="cols4">{team}</div></section>
 <section class="g"><h2>Work history</h2><ol class="hist">{hist}</ol></section>
 <section class="g"><h2>Tools I use</h2><div class="chips">{tools}</div></section>
 <section class="g"><h2>Notes</h2><ul class="notes">{notes}</ul></section>
-<section class="g"><h2>Open-source tools</h2><p class="next">I also publish the tools that come out of this work, from an AI-readiness grader for help articles to a read-only Salesforce connector for AI agents. <a href="{HUB}">See all of them ↗</a>.</p></section>"""
+<section class="g"><h2>Open-source tools</h2><p class="next">{e(HOME_TOOLS_LINE)} <a href="{HUB}">See all of them ↗</a>.</p></section>"""
     return page("Aneesh Khan · Support operations and AI",
                 "Tech Support and AI Ops Lead at iApartments. What I've built for a support team with AI and Salesforce.",
                 body, "Home", 0)
@@ -414,6 +490,61 @@ def notes_index():
     return page("Notes · Aneesh Khan", "Short notes on running support with AI.", body, "Notes", 1, "notes/")
 
 
+# Plain-text twins: an index.md beside each page, listed in /llms.txt, for AI agents and anyone who wants text.
+def md_contact():
+    return f"Contact: [LinkedIn]({LINKEDIN}) or {EMAIL}. Updated {UPDATED}."
+
+
+def md_home():
+    out = [f"# {SITE_TITLE}", "", HOME_KICKER, "", HOME_HEAD, "", HOME_LEDE, "", md_contact(), "", "## What I've built this year", ""]
+    for href, b, rest, safe in HOME_RESULTS:
+        link = f" [Read how]({SITE}{href}index.md)" if href else ""
+        out.append(f"- **{b}.** {rest} How I kept it safe: {safe}{link}")
+    if LATELY["lines"]:
+        out += ["", f"## Lately (updated {LATELY['month']})", ""] + [f"- **{b}** {r}" for b, r in LATELY["lines"]]
+    out += ["", "## How I run the team", ""] + [f"- **{h}.** {p}" for h, p in TEAM]
+    out += ["", "## Work history", ""] + [f"- {w}: **{t}**, {c}. {d}" for w, t, c, d in HISTORY]
+    out += ["", "## Tools I use", "", ", ".join(TOOLS) + "."]
+    out += ["", "## Notes", ""] + [f"- [{n['title']}]({SITE}notes/{n['slug']}/index.md) ({n['date']})" for n in NOTES]
+    out += ["", "## Open-source tools", "", f"{HOME_TOOLS_LINE} [See all of them]({HUB})."]
+    return "\n".join(out) + "\n"
+
+
+def md_steps(title, boxes):
+    return [f"## {title}", ""] + [f"{i}. **{t}**: {s}{' (I approve this step or can undo it.)' if me else ''}" for i, (t, s, me) in enumerate(boxes, 1)]
+
+
+def md_story(s):
+    out = [f"# {s['title']}", "", s["kicker"], "", s["lede"], ""] + md_steps("How it works", s["flow"])
+    if s.get("flow_note"):
+        out += ["", s["flow_note"]]
+    if s.get("flow2"):
+        out += [""] + md_steps("How it went live", s["flow2"])
+    out += ["", "## Before", "", s["before"]]
+    for key, h in (("built", "What I built"), ("changed", "What changed"), ("safe", "How I kept it safe")):
+        out += ["", f"## {h}", ""] + [f"- {x}" for x in s[key]]
+    out += ["", "## Next", "", s["next"], "", md_contact()]
+    return "\n".join(out) + "\n"
+
+
+def md_note(n):
+    return "\n".join([f"# {n['title']}", "", f"{n['date']} · Notes", ""] + [x + "\n" for x in n["body"]] + [md_contact()]) + "\n"
+
+
+def md_notes_index():
+    return "\n".join(["# Short notes on running support with AI", ""]
+                     + [f"- [{n['title']}]({SITE}notes/{n['slug']}/index.md) ({n['date']})" for n in NOTES]) + "\n"
+
+
+def llms_txt():
+    out = [f"# {SITE_TITLE}", "", f"> {HOME_HEAD} Tech Support and AI Ops Lead in Atlanta.", "",
+           "Every page on this site has a plain-text copy at index.md beside it.", "", "## Pages", "",
+           f"- [Home]({SITE}index.md): role, results, how I run the team, work history, and contact"]
+    out += [f"- [{s['title']}]({SITE}{slug}/index.md): {s['lede']}" for slug, s in STORIES.items()]
+    out += ["", "## Notes", ""] + [f"- [{n['title']}]({SITE}notes/{n['slug']}/index.md)" for n in NOTES]
+    return "\n".join(out) + "\n"
+
+
 def not_found():
     """404.html at the root. GitHub serves it at any depth, so every link is root-relative."""
     links = "".join(f'<li><a href="/{slug}/">{e(s["title"])}</a></li>' for slug, s in STORIES.items())
@@ -422,7 +553,7 @@ def not_found():
 <p class="lede">The link may be mistyped, or the page may have moved. Here's what is on the site.</p>
 <section class="g"><h2>Stories</h2><ul class="notes">{links}<li><a href="/notes/">Notes</a></li><li><a href="/">Home</a></li></ul></section>
 <section class="g"><h2>Get in touch</h2><p class="next"><a href="{LINKEDIN}">Message me on LinkedIn ↗</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></section>"""
-    return page("Page not found · Aneesh Khan", "That page isn't on aneeshkhan.com.", body, "", 0, None, base="/")
+    return page("Page not found · Aneesh Khan", "That page isn't on aneeshkhan.com.", body, "", 0, None, base="/", md=False)
 
 
 def sitemap_paths():
@@ -446,14 +577,19 @@ def main():
     open(os.path.join(HERE, "sitemap.xml"), "w").write(sitemap())
     open(os.path.join(HERE, "robots.txt"), "w").write(ROBOTS)
     open(os.path.join(HERE, ".nojekyll"), "w").write("")  # serve files as they are; Jekyll would turn .md files into pages
+    open(os.path.join(HERE, "index.md"), "w").write(md_home())
+    open(os.path.join(HERE, "llms.txt"), "w").write(llms_txt())
     for slug, s in STORIES.items():
         os.makedirs(os.path.join(HERE, slug), exist_ok=True)
         open(os.path.join(HERE, slug, "index.html"), "w").write(story(s, slug))
+        open(os.path.join(HERE, slug, "index.md"), "w").write(md_story(s))
     os.makedirs(os.path.join(HERE, "notes"), exist_ok=True)
     open(os.path.join(HERE, "notes", "index.html"), "w").write(notes_index())
+    open(os.path.join(HERE, "notes", "index.md"), "w").write(md_notes_index())
     for n in NOTES:
         os.makedirs(os.path.join(HERE, "notes", n["slug"]), exist_ok=True)
         open(os.path.join(HERE, "notes", n["slug"], "index.html"), "w").write(note_page(n))
+        open(os.path.join(HERE, "notes", n["slug"], "index.md"), "w").write(md_note(n))
     print("built", 1 + len(STORIES), "pages in", HERE)
 
 
