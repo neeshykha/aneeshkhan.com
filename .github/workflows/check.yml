@@ -18,6 +18,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
+      # The site's own absolute addresses (canonical tags, og:url) are skipped: on a push that adds a page, this
+      # runs before Pages has deployed it. Links between pages are relative and still checked as files here.
       - name: Check links
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8  # v2.9.0
         with:
@@ -25,6 +27,7 @@ jobs:
             --no-progress
             --root-dir ${{ github.workspace }}
             --exclude linkedin.com
+            --exclude '^https://aneeshkhan\.com/'
             --accept 200..=299,403,429
             --max-retries 2
             './**/*.html'
