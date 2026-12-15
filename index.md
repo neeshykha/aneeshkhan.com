@@ -48,4 +48,4 @@ Salesforce Service Cloud, Flows, Omni-Channel, Knowledge, SOQL, Jira, Slack, Rin
 
 ## Open-source tools
 
-I also publish the tools that come out of this work, from an AI-readiness grader for help articles to a read-only Salesforce connector for AI agents. [See all of them](https://neeshykha.github.io/portfolio/).
+I also publish the tools that come out of this work, from an AI-readiness grader for help articles to a read-only Salesforce connector for AI agents. [See all of them](https://aneeshkhan.com/portfolio/).

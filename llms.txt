@@ -10,6 +10,8 @@ Every page on this site has a plain-text copy at index.md beside it.
 - [Routing that doesn't wait on a person](https://aneeshkhan.com/routing/index.md): How I moved our Tier 1 team from picking cases out of a shared queue to Salesforce pushing each new case to whoever's free.
 - [A help center our AI agent can answer from](https://aneeshkhan.com/help-center/index.md): How I rebuilt the knowledge base behind our AI support agent and our public help site over a few days of releases.
 - [A daily review of every stuck case](https://aneeshkhan.com/case-review/index.md): How I replaced a weekly sweep of escalated cases with an AI-drafted review three times a weekday, where I approve every change.
+- [How I use AI at work](https://aneeshkhan.com/ai/index.md): I use Claude every day to read cases, draft the next step, and check our AI agent. Nothing it drafts changes a live system until I approve it.
+- [Now](https://aneeshkhan.com/now/index.md): what I've worked on lately, updated December 2026
 
 ## Notes
 

@@ -9,7 +9,7 @@ import os, html, re, subprocess, datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
 LINKEDIN = "https://www.linkedin.com/in/aneesh-khan-1820b6b5/"
 EMAIL = "aneesh@aneeshkhan.com"  # shown on the home page only
-HUB = "https://neeshykha.github.io/portfolio/"
+HUB = "https://aneeshkhan.com/portfolio/"  # the portfolio repo, served under this domain once this repo is the user site
 SITE_TITLE = "Aneesh Khan"
 
 CSS = """
@@ -202,6 +202,7 @@ def page(title, desc, body, current, depth, path="", base=None, accent="", md=Tr
     where = (f'<meta property="og:url" content="{SITE}{path}"><link rel="canonical" href="{SITE}{path}">') if path is not None else ""
     counter = GC_TAG.format(code=GOATCOUNTER) if GOATCOUNTER else ""
     twin = '<link rel="alternate" type="text/markdown" href="index.md">' if md else ""
+    extra = (f' · <a href="{up}ai/">How I use AI</a>' if AI_PAGE_LIVE else "") + (f' · <a href="{up}now/">Now</a>' if LATELY["lines"] else "")
     body_cls = f' class="accent-{accent}"' if accent else ""
     return external_new_tab(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -220,7 +221,7 @@ def page(title, desc, body, current, depth, path="", base=None, accent="", md=Tr
 <main id="main">
 {body}
 </main>
-<footer>Aneesh Khan · Atlanta · <a href="{LINKEDIN}">Message me on LinkedIn ↗</a> · <a href="{HUB}">Open-source tools I've built ↗</a> · Updated {UPDATED}</footer>
+<footer>Aneesh Khan · Atlanta · <a href="{LINKEDIN}">Message me on LinkedIn ↗</a> · <a href="{HUB}">Open-source tools I've built ↗</a>{extra} · Updated {UPDATED}</footer>
 </div></body></html>
 """)
 
@@ -478,7 +479,7 @@ def note_page(n):
     body = f"""<p class="kicker">{e(n['date'])} · Notes{DRAFT}</p>
 <h1 class="story">{e(n['title'])}</h1>
 <article class="note" style="margin-top:28px">{''.join(f'<p>{e(x)}</p>' for x in n['body'])}</article>
-<div class="more"><a href="../">All notes</a><a href="../../">Home</a></div>"""
+<div class="more"><a href="../">All notes</a>{'<a href="../../ai/">How I use AI at work</a>' if AI_PAGE_LIVE and n['slug'] == 'every-write-waits' else ''}<a href="../../">Home</a></div>"""
     return page(f"{n['title']} · Aneesh Khan", n["body"][0], body, "Notes", 2, f"notes/{n['slug']}/")
 
 
@@ -541,8 +542,86 @@ def llms_txt():
            "Every page on this site has a plain-text copy at index.md beside it.", "", "## Pages", "",
            f"- [Home]({SITE}index.md): role, results, how I run the team, work history, and contact"]
     out += [f"- [{s['title']}]({SITE}{slug}/index.md): {s['lede']}" for slug, s in STORIES.items()]
+    if AI_PAGE_LIVE:
+        out.append(f"- [{AI_PAGE['title']}]({SITE}ai/index.md): {AI_PAGE['lede']}")
+    if LATELY["lines"]:
+        out.append(f"- [Now]({SITE}now/index.md): what I've worked on lately, updated {LATELY['month']}")
     out += ["", "## Notes", ""] + [f"- [{n['title']}]({SITE}notes/{n['slug']}/index.md)" for n in NOTES]
     return "\n".join(out) + "\n"
+
+
+# /ai/: how I use AI at work. Every line comes from facts already on this site. It goes live only after
+# Aneesh reads it; set AI_PAGE_LIVE = False to leave it out of the build, the footer, and the sitemap.
+AI_PAGE_LIVE = True
+AI_PAGE = {
+    "title": "How I use AI at work",
+    "kicker": "Claude, Claude Code, and Salesforce · Updated December 2026",
+    "lede": "I use Claude every day to read cases, draft the next step, and check our AI agent. Nothing it drafts changes a live system until I approve it.",
+    "sections": [
+        ("What I hand to AI", [
+            ("Reading.", "Three times a weekday, a Claude workflow reads every escalated case with its Jira ticket and Slack thread and drafts the next step.", "case-review/"),
+            ("Drafting.", "New and rewritten help articles start as Claude drafts built from real cases, and I check every how-to screen by screen against test logins.", "help-center/"),
+            ("Grading.", "I coach the team from a weekly AI-graded review of calls and cases.", ""),
+        ]),
+        ("What waits for my yes", [
+            ("Every change to a case.", "I approve the exact text on the card before anything is written to Salesforce, and every write is logged.", ""),
+            ("Every help article.", "Each one is approved by hand before it's published, with a one-command rollback on every release.", ""),
+            ("Every correction.", "When I fix a draft, the fix can become a test, so the same mistake gets caught before the next version ships.", ""),
+        ]),
+        ("What I don't hand off", [
+            ("The go-live call.", "Push routing went live on my call, after a read-only check in production and with a one-deploy rollback ready.", "routing/"),
+            ("Whether an AI agent is ready for residents.", "I write the test emails the way residents write and grade each result myself, in Salesforce and in the vendor's own log.", "notes/test-like-a-resident/"),
+        ]),
+        ("This site", [
+            ("Built with Claude Code.", "Claude drafts and builds the pages, and nothing goes up until I've read every line.", ""),
+        ]),
+    ],
+}
+
+
+def ai_page():
+    def item(b, t, href):
+        more = f' <a href="../{href}">Read more</a>' if href else ""
+        return f"<li><b>{e(b)}</b> {e(t)}{more}</li>"
+    secs = "".join(f'<section class="g"><h2>{e(h)}</h2><ul class="lately">{"".join(item(*x) for x in items)}</ul></section>'
+                   for h, items in AI_PAGE["sections"])
+    body = f"""<p class="kicker">{e(AI_PAGE['kicker'])}</p>
+<h1 class="story">{e(AI_PAGE['title'])}</h1>
+<p class="lede">{e(AI_PAGE['lede'])}</p>
+{secs}
+<div class="more"><a href="../notes/every-write-waits/">Every write waits for my yes</a><a href="../">Home</a></div>"""
+    return page(f"{AI_PAGE['title']} · Aneesh Khan", AI_PAGE["lede"], body, "", 1, "ai/")
+
+
+def md_ai():
+    out = [f"# {AI_PAGE['title']}", "", AI_PAGE["kicker"], "", AI_PAGE["lede"]]
+    for h, items in AI_PAGE["sections"]:
+        out += ["", f"## {h}", ""] + [f"- **{b}** {t}" + (f" [Read more]({SITE}{href}index.md)" if href else "") for b, t, href in items]
+    return "\n".join(out + ["", md_contact()]) + "\n"
+
+
+# /now/: the same list as the home page's Lately block, on a page of its own. It exists only while Lately does.
+def now_page():
+    items = "".join(f"<li><b>{e(b)}</b> {e(r)}</li>" for b, r in LATELY["lines"])
+    body = f"""<p class="kicker">Updated {e(LATELY['month'])}</p>
+<h1 class="story">What I've worked on lately</h1>
+<section class="g"><h2>This month</h2><ul class="lately">{items}</ul></section>
+<div class="more"><a href="../notes/">Notes</a><a href="../">Home</a></div>"""
+    return page("Now · Aneesh Khan", f"What Aneesh Khan has worked on lately, updated {LATELY['month']}.", body, "", 1, "now/")
+
+
+def md_now():
+    return "\n".join([f"# What I've worked on lately", "", f"Updated {LATELY['month']}", ""]
+                     + [f"- **{b}** {r}" for b, r in LATELY["lines"]] + ["", md_contact()]) + "\n"
+
+
+# /tools/ is a short address for the open-source tools page.
+TOOLS_REDIRECT = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open-source tools · Aneesh Khan</title><meta name="robots" content="noindex">
+<link rel="canonical" href="{HUB}"><meta http-equiv="refresh" content="0; url={HUB}"></head>
+<body><p>The open-source tools are at <a href="{HUB}">aneeshkhan.com/portfolio</a>.</p></body></html>
+"""
 
 
 def not_found():
@@ -558,7 +637,8 @@ def not_found():
 
 def sitemap_paths():
     """Public pages for sitemap.xml. The work samples stay out (they carry noindex)."""
-    return [""] + [f"{slug}/" for slug in STORIES] + ["notes/"] + [f"notes/{n['slug']}/" for n in NOTES]
+    return ([""] + [f"{slug}/" for slug in STORIES] + ["notes/"] + [f"notes/{n['slug']}/" for n in NOTES]
+            + (["ai/"] if AI_PAGE_LIVE else []) + (["now/"] if LATELY["lines"] else []))
 
 
 def sitemap():
@@ -583,6 +663,16 @@ def main():
         os.makedirs(os.path.join(HERE, slug), exist_ok=True)
         open(os.path.join(HERE, slug, "index.html"), "w").write(story(s, slug))
         open(os.path.join(HERE, slug, "index.md"), "w").write(md_story(s))
+    extra = [("tools", TOOLS_REDIRECT, None)]
+    if AI_PAGE_LIVE:
+        extra.append(("ai", ai_page(), md_ai()))
+    if LATELY["lines"]:
+        extra.append(("now", now_page(), md_now()))
+    for folder, doc, md in extra:
+        os.makedirs(os.path.join(HERE, folder), exist_ok=True)
+        open(os.path.join(HERE, folder, "index.html"), "w").write(doc)
+        if md:
+            open(os.path.join(HERE, folder, "index.md"), "w").write(md)
     os.makedirs(os.path.join(HERE, "notes"), exist_ok=True)
     open(os.path.join(HERE, "notes", "index.html"), "w").write(notes_index())
     open(os.path.join(HERE, "notes", "index.md"), "w").write(md_notes_index())
