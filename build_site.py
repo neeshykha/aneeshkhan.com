@@ -67,6 +67,10 @@ a.tile.dark .go{color:var(--dark-ink)}
 .notes li{padding:12px 0;border-bottom:1px solid var(--line)}
 .notes a{font-size:19px;font-weight:700;text-decoration:none;color:var(--ink)}.notes a:hover{color:var(--accent)}
 .notes small{display:block;color:var(--ink-3);font-size:14px}
+.lately-when{font-size:14px;color:var(--ink-3);font-weight:600;margin:0 0 4px}
+.lately{list-style:none;margin:0;padding:0;max-width:72ch}
+.lately li{padding:12px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.5;color:var(--ink-2)}
+.lately b{color:var(--ink)}
 article.note{max-width:66ch}
 article.note p{font-size:19px;line-height:1.6;color:var(--ink-2);margin:0 0 18px}
 .draft{display:inline-block;background:var(--tint);border:1px solid var(--accent);color:var(--accent-strong);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;margin-left:8px;vertical-align:3px}
@@ -304,6 +308,18 @@ NOTES = [
                "When I correct one, the correction can become a test, so the same mistake gets caught before the next version ships. That suite has already caught a bug that would have sent the team a placeholder instead of a ticket number. The approval step is why I trust it with real cases."]),
 ]
 
+# Recently shipped work, refreshed monthly after the Tuesday 1:1 (his picks, Dec 4, 2026).
+# Shipped work only; no firm company figures; no coworker, customer, or vendor names;
+# nothing that describes an internal gap that's still open.
+LATELY = dict(month="December 2026", lines=[
+    ("Two colleagues outside support now use Claude with Salesforce on their own.",
+     "I set up their access through one permission set, and the one who writes to cases can only add internal notes, each after his own yes."),
+    ("Gave the team three quick checks to run before sending a technician:",
+     "the portal, a power cycle, and the batteries. I posted them to the team and coach on them through our weekly audit."),
+    ("Signed order forms now route themselves.",
+     "A flow labels each one the way our Tier 1 team did by hand, and the teammate who handles hardware orders merges it onto the waiting case in one tap. I tested it in a sandbox signed in as him before it went live."),
+])
+
 STEPS = [
     ("Before the first support hire", "An AI agent answers from the help center on day one, and someone reads what it closed every week."),
     ("The first support hire", "One person owns support and the AI agent together, with a knowledge base and escalation rules written from real tickets."),
@@ -325,6 +341,9 @@ def home():
     team = "".join(f'<div class="topline"><b>{e(h)}</b><p>{e(p)}</p></div>' for h, p in TEAM)
     hist = "".join(f'<li><span class="when">{e(w)}</span><div><b>{e(t)}</b><span class="co">{e(c)}</span><p>{e(d)}</p></div></li>' for w, t, c, d in HISTORY)
     tools = "".join(f"<span>{e(t)}</span>" for t in TOOLS)
+    lately_items = "".join(f"<li><b>{e(b)}</b> {e(r)}</li>" for b, r in LATELY["lines"])
+    lately = (f'<section class="g"><h2>Lately{DRAFT}</h2><div><p class="lately-when">Updated {e(LATELY["month"])}</p>'
+              f'<ul class="lately">{lately_items}</ul></div></section>') if LATELY["lines"] else ""
     notes = "".join(f'<li><a href="notes/{n["slug"]}/">{e(n["title"])}</a>{DRAFT}<small>{e(n["date"])}</small></li>' for n in NOTES)
     head = "I run a support team across three countries and build the <em>AI and Salesforce tools</em> it works with."
     body = f"""<p class="kicker">Tech Support and AI Ops Lead at iApartments · Atlanta · Ten years in support</p>
@@ -332,6 +351,7 @@ def home():
 <p class="lede">iApartments makes smart-apartment technology: locks, thermostats, leak sensors, and the resident app. My team supports the residents and property staff who use it. I hire, train, and coach the agents and run the team day to day.</p>
 <a class="btn" href="{LINKEDIN}" style="margin-right:14px">Message me on LinkedIn ↗</a> <a href="mailto:{EMAIL}" style="display:inline-block;margin-top:14px;font-weight:600">or email {EMAIL}</a>
 <section class="g"><h2>What I've built this year</h2><div class="tiles">{''.join(res)}</div></section>
+{lately}
 <section class="g"><h2>How I run the team</h2><div class="cols4">{team}</div></section>
 <section class="g"><h2>Work history</h2><ol class="hist">{hist}</ol></section>
 <section class="g"><h2>Tools I use</h2><div class="chips">{tools}</div></section>
