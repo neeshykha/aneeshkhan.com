@@ -13,17 +13,25 @@ HUB = "https://neeshykha.github.io/portfolio/"
 SITE_TITLE = "Aneesh Khan"
 
 CSS = """
-:root{--bg:#fff6ec;--card:#fff;--ink:#2b211b;--ink-2:#5c4a3f;--ink-3:#8a7466;--line:#f1dcc8;--rule:#2b211b;
---accent:#c65d3b;--accent-strong:#a14a2d;--tint:rgba(198,93,59,.10);--dark:#2b211b;--dark-ink:#fff6ec;--dark-ink-2:#e6d3c4;
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/inter-tight-latin.woff2) format('woff2');
+unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter Tight Fallback';font-weight:400 600;src:local('Arial');size-adjust:__SIZE_ADJUST__%;ascent-override:__ASCENT__%;descent-override:__DESCENT__%;line-gap-override:0%}
+@font-face{font-family:'Inter Tight Fallback';font-weight:700 800;src:local('Arial Bold'),local('Arial-BoldMT');size-adjust:__BOLD_SIZE__%;ascent-override:__BOLD_ASCENT__%;descent-override:__BOLD_DESCENT__%;line-gap-override:0%}
+:root{--bg:#fff6ec;--card:#fff;--ink:#2b211b;--ink-2:#5c4a3f;--ink-3:#7c685c;--line:#f1dcc8;--rule:#2b211b;
+--accent:#c65d3b;--accent-strong:#a14a2d;--link:#b35334;--tint:rgba(198,93,59,.10);--dark:#2b211b;--dark-ink:#fff6ec;--dark-ink-2:#e6d3c4;
 --btn:#2b211b;--btn-ink:#fff6ec;--mono:#c65d3b;--mono-ink:#fff;--good:#2f6b3a;
---sans:'Inter Tight',ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+--sans:'Inter Tight','Inter Tight Fallback',ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 @media (prefers-color-scheme:dark){:root{--bg:#1c1511;--card:#2a201a;--ink:#f6ebdf;--ink-2:#c8b6a5;--ink-3:#a08d7c;--line:#3a2d25;--rule:#f6ebdf;
---accent:#e07a52;--accent-strong:#f09a75;--tint:rgba(224,122,82,.14);--dark:#e07a52;--dark-ink:#1c1511;--dark-ink-2:#3a241a;
+--accent:#e07a52;--accent-strong:#f09a75;--link:#e07a52;--tint:rgba(224,122,82,.14);--dark:#e07a52;--dark-ink:#1c1511;--dark-ink-2:#3a241a;
 --btn:#e07a52;--btn-ink:#1c1511;--mono:#e07a52;--mono-ink:#1c1511;--good:#8fd19e;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 40px 72px}
-a{color:var(--accent)}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-10000px;top:12px;background:var(--btn);color:var(--btn-ink);padding:10px 16px;border-radius:999px;font-weight:700;z-index:10}
+.skip:focus{left:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 nav.site{display:flex;gap:20px;flex-wrap:wrap;align-items:center;padding:24px 0 14px;border-bottom:1px solid var(--rule);font-size:15px}
 nav.site .me{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--ink);text-decoration:none;margin-right:auto}
 .mono{width:38px;height:38px;border-radius:50%;background:var(--mono);color:var(--mono-ink);display:grid;place-items:center;font-weight:800;font-size:14px}
@@ -47,7 +55,7 @@ h1.story{font-size:58px;max-width:16ch}
 .tile.dark{background:var(--dark);border-color:transparent;color:var(--dark-ink-2)}
 .tile.dark b{color:var(--dark-ink)}.tile.dark .safe{color:var(--dark-ink-2)}
 a.tile{text-decoration:none;display:block}
-a.tile .go{display:block;margin-top:10px;font-weight:700;color:var(--accent)}
+a.tile .go{display:block;margin-top:10px;font-weight:700;color:var(--link)}
 a.tile.dark .go{color:var(--dark-ink)}
 .cols4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -74,7 +82,7 @@ a.tile.dark .go{color:var(--dark-ink)}
 article.note{max-width:66ch}
 article.note p{font-size:19px;line-height:1.6;color:var(--ink-2);margin:0 0 18px}
 .draft{display:inline-block;background:var(--tint);border:1px solid var(--accent);color:var(--accent-strong);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;margin-left:8px;vertical-align:3px}
-.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;list-style:none;margin:0;padding:0}
 .flow .box{flex:1 1 130px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px}
 .flow .box.me{border:2px solid var(--accent);background:var(--tint)}
 .flow .box b{display:block;font-size:16px}
@@ -94,10 +102,26 @@ footer{margin-top:64px;padding-top:14px;border-top:1px solid var(--rule);font-si
 .flow{flex-direction:column}.flow .box{flex:0 0 auto}.flow .arr{transform:rotate(90deg);align-self:flex-start;margin-left:16px}}
 """
 
-FAVICON = ("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22>"
-           "<rect width=%22100%22 height=%22100%22 rx=%2250%22 fill=%22%23c65d3b%22/>"
-           "<text x=%2250%22 y=%2268%22 font-size=%2252%22 text-anchor=%22middle%22 fill=%22white%22 "
-           "font-family=%22sans-serif%22 font-weight=%22700%22>AK</text></svg>")
+# Icons are files at the root (favicon.svg, favicon.ico, apple-touch-icon.png), made by make_icons.py.
+
+# GoatCounter site code ("aneeshkhan" for aneeshkhan.goatcounter.com). Empty means no counter tag.
+# The script is the pinned v5 with GoatCounter's published SRI hash (checked Dec 15, 2026).
+GOATCOUNTER = ""
+GC_TAG = ('<script data-goatcounter="https://{code}.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" '
+          'crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>')
+
+
+# Arial sized to match Inter Tight while the font loads, so the swap doesn't shift the layout.
+# Measured in the browser Dec 15, 2026 (canvas widths over the home page text, font-box ascent and descent).
+FALLBACK = dict(size=96.2, ascent=100.71, descent=25.07,  # widths 0.962 of Arial at 400; ascent .9688, descent .2412 of the em
+                bold_size=97.8, bold_ascent=99.06, bold_descent=24.66)  # widths 0.978 of Arial Bold at 800
+
+
+def css():
+    return (CSS.strip().replace("__SIZE_ADJUST__", f"{FALLBACK['size']:.2f}")
+            .replace("__ASCENT__", f"{FALLBACK['ascent']:.2f}").replace("__DESCENT__", f"{FALLBACK['descent']:.2f}")
+            .replace("__BOLD_SIZE__", f"{FALLBACK['bold_size']:.2f}").replace("__BOLD_ASCENT__", f"{FALLBACK['bold_ascent']:.2f}")
+            .replace("__BOLD_DESCENT__", f"{FALLBACK['bold_descent']:.2f}") + "\n")
 
 
 def e(s):
@@ -110,28 +134,35 @@ PAGES = [("index.html", "Home"), ("routing/", "Routing"), ("help-center/", "Help
 SITE = "https://aneeshkhan.com/"
 
 
-def page(title, desc, body, current, depth, path=""):
-    up = "../" * depth
+def page(title, desc, body, current, depth, path="", base=None):
+    """base overrides the relative prefix; 404.html uses "/" because GitHub serves it at any depth.
+    path=None leaves out the canonical and og:url (the 404 page has no address of its own)."""
+    up = base if base is not None else "../" * depth
     links = []
     for href, label in PAGES[1:]:
         cur = ' aria-current="page"' if label == current else ""
         links.append(f'<a href="{up}{href}"{cur}>{label}</a>')
-    nav = (f'<nav class="site"><a class="me" href="{up or "./"}"><span class="mono">AK</span>Aneesh Khan</a>' + "".join(links)
+    nav = (f'<nav class="site"><a class="me" href="{up or "./"}"><span class="mono" aria-hidden="true">AK</span>Aneesh Khan</a>' + "".join(links)
            + f'<a href="{LINKEDIN}">LinkedIn ↗</a></nav>')
+    where = (f'<meta property="og:url" content="{SITE}{path}"><link rel="canonical" href="{SITE}{path}">') if path is not None else ""
+    counter = GC_TAG.format(code=GOATCOUNTER) if GOATCOUNTER else ""
     return external_new_tab(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Aneesh Khan"><meta property="og:url" content="{SITE}{path}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Aneesh Khan">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{SITE}og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Aneesh Khan: support operations, built with AI and Salesforce"><meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="{SITE}{path}">
+{where}
 <meta name="color-scheme" content="light dark">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" href="{FAVICON}"><link rel="stylesheet" href="{up}style.css"></head>
-<body><div class="wrap">{nav}
+<link rel="preload" href="{up}fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="{up}favicon.ico" sizes="32x32"><link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
+<link rel="stylesheet" href="{up}style.css">{counter}</head>
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap">{nav}
+<main id="main">
 {body}
+</main>
 <footer>Aneesh Khan · Atlanta · <a href="{LINKEDIN}">Message me on LinkedIn ↗</a> · <a href="{HUB}">Open-source tools I've built ↗</a></footer>
 </div></body></html>
 """)
@@ -145,13 +176,15 @@ def external_new_tab(doc):
     return EXTERNAL.sub(lambda m: f'<a {m.group(1)}href="{m.group(2)}" target="_blank" rel="noopener"', doc)
 
 
-def flow(boxes, note=""):
-    out = ['<div class="flow" role="img" aria-label="Flow diagram">']
+def flow(boxes, note="", label="How it works"):
+    """An ordered list, so screen readers read every step; the arrows are hidden from them."""
+    out = [f'<ol class="flow" aria-label="{e(label)}, in {len(boxes)} steps">']
     for i, (t, s, me) in enumerate(boxes):
         if i:
-            out.append('<span class="arr" aria-hidden="true">→</span>')
-        out.append(f'<div class="box{" me" if me else ""}"><b>{e(t)}</b><span>{e(s)}</span></div>')
-    out.append("</div>")
+            out.append('<li class="arr" aria-hidden="true">→</li>')
+        mark = '<span class="sr"> (I approve this step or can undo it)</span>' if me else ""
+        out.append(f'<li class="box{" me" if me else ""}"><b>{e(t)}</b><span>{e(s)}</span>{mark}</li>')
+    out.append("</ol>")
     out.append('<p class="legend"><i></i>Where I approve the step or can undo it</p>')
     if note:
         out.append(f'<p class="flow-note">{e(note)}</p>')
@@ -161,7 +194,7 @@ def flow(boxes, note=""):
 def story(s, slug):
     def ul(items):
         return "<ul>" + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>"
-    live = ('<section class="g"><h2>How it went live</h2><div>' + flow(s['flow2']) + '</div></section>') if s.get('flow2') else ''
+    live = ('<section class="g"><h2>How it went live</h2><div>' + flow(s['flow2'], label='How it went live') + '</div></section>') if s.get('flow2') else ''
     body = f"""<p class="kicker">{e(s['kicker'])}</p>
 <h1 class="story">{e(s['title'])}</h1>
 <p class="lede">{e(s['lede'])}</p>
@@ -381,9 +414,38 @@ def notes_index():
     return page("Notes · Aneesh Khan", "Short notes on running support with AI.", body, "Notes", 1, "notes/")
 
 
+def not_found():
+    """404.html at the root. GitHub serves it at any depth, so every link is root-relative."""
+    links = "".join(f'<li><a href="/{slug}/">{e(s["title"])}</a></li>' for slug, s in STORIES.items())
+    body = f"""<p class="kicker">Page not found</p>
+<h1 class="story">That page isn't here.</h1>
+<p class="lede">The link may be mistyped, or the page may have moved. Here's what is on the site.</p>
+<section class="g"><h2>Stories</h2><ul class="notes">{links}<li><a href="/notes/">Notes</a></li><li><a href="/">Home</a></li></ul></section>
+<section class="g"><h2>Get in touch</h2><p class="next"><a href="{LINKEDIN}">Message me on LinkedIn ↗</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></section>"""
+    return page("Page not found · Aneesh Khan", "That page isn't on aneeshkhan.com.", body, "", 0, None, base="/")
+
+
+def sitemap_paths():
+    """Public pages for sitemap.xml. The work samples stay out (they carry noindex)."""
+    return [""] + [f"{slug}/" for slug in STORIES] + ["notes/"] + [f"notes/{n['slug']}/" for n in NOTES]
+
+
+def sitemap():
+    urls = "".join(f"<url><loc>{SITE}{p}</loc></url>" for p in sitemap_paths())
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n'
+
+
+# Every crawler is welcome, AI search and training crawlers included (his card pick, Dec 15, 2026).
+ROBOTS = f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n"
+
+
 def main():
-    open(os.path.join(HERE, "style.css"), "w").write(CSS.strip() + "\n")
+    open(os.path.join(HERE, "style.css"), "w").write(css())
     open(os.path.join(HERE, "index.html"), "w").write(home())
+    open(os.path.join(HERE, "404.html"), "w").write(not_found())
+    open(os.path.join(HERE, "sitemap.xml"), "w").write(sitemap())
+    open(os.path.join(HERE, "robots.txt"), "w").write(ROBOTS)
+    open(os.path.join(HERE, ".nojekyll"), "w").write("")  # serve files as they are; Jekyll would turn .md files into pages
     for slug, s in STORIES.items():
         os.makedirs(os.path.join(HERE, slug), exist_ok=True)
         open(os.path.join(HERE, slug, "index.html"), "w").write(story(s, slug))

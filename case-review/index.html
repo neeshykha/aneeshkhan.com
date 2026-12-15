@@ -1,20 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A daily review of every stuck case · Aneesh Khan</title><meta name="description" content="How I replaced a weekly sweep of escalated cases with an AI-drafted review three times a weekday, where I approve every change.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Aneesh Khan"><meta property="og:url" content="https://aneeshkhan.com/case-review/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Aneesh Khan">
 <meta property="og:title" content="A daily review of every stuck case · Aneesh Khan"><meta property="og:description" content="How I replaced a weekly sweep of escalated cases with an AI-drafted review three times a weekday, where I approve every change.">
 <meta property="og:image" content="https://aneeshkhan.com/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Aneesh Khan: support operations, built with AI and Salesforce"><meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://aneeshkhan.com/case-review/">
+<meta property="og:url" content="https://aneeshkhan.com/case-review/"><link rel="canonical" href="https://aneeshkhan.com/case-review/">
 <meta name="color-scheme" content="light dark">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2250%22 fill=%22%23c65d3b%22/><text x=%2250%22 y=%2268%22 font-size=%2252%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22700%22>AK</text></svg>"><link rel="stylesheet" href="../style.css"></head>
-<body><div class="wrap"><nav class="site"><a class="me" href="../"><span class="mono">AK</span>Aneesh Khan</a><a href="../routing/">Routing</a><a href="../help-center/">Help center</a><a href="../case-review/" aria-current="page">Case review</a><a href="../notes/">Notes</a><a href="https://www.linkedin.com/in/aneesh-khan-1820b6b5/" target="_blank" rel="noopener">LinkedIn ↗</a></nav>
+<link rel="preload" href="../fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap"><nav class="site"><a class="me" href="../"><span class="mono" aria-hidden="true">AK</span>Aneesh Khan</a><a href="../routing/">Routing</a><a href="../help-center/">Help center</a><a href="../case-review/" aria-current="page">Case review</a><a href="../notes/">Notes</a><a href="https://www.linkedin.com/in/aneesh-khan-1820b6b5/" target="_blank" rel="noopener">LinkedIn ↗</a></nav>
+<main id="main">
 <p class="kicker">Claude Code · Salesforce, Jira, Slack · 2026</p>
 <h1 class="story">A daily review of every stuck case</h1>
 <p class="lede">How I replaced a weekly sweep of escalated cases with an AI-drafted review three times a weekday, where I approve every change.</p>
-<section class="g"><h2>How it works</h2><div><div class="flow" role="img" aria-label="Flow diagram"><div class="box"><b>Salesforce, Jira, Slack</b><span>every escalated, waiting, or pending case</span></div><span class="arr" aria-hidden="true">→</span><div class="box"><b>One line per case</b><span>and a drafted next step</span></div><span class="arr" aria-hidden="true">→</span><div class="box me"><b>My approval card</b><span>approve, edit, redirect, or overrule</span></div><span class="arr" aria-hidden="true">→</span><div class="box"><b>Write and log</b><span>Salesforce, Jira, or Slack</span></div></div><p class="legend"><i></i>Where I approve the step or can undo it</p><p class="flow-note">Every time I correct a draft, the case can become a test. A regression suite replays those corrections against new versions of the workflow.</p></div></section>
+<section class="g"><h2>How it works</h2><div><ol class="flow" aria-label="How it works, in 4 steps"><li class="box"><b>Salesforce, Jira, Slack</b><span>every escalated, waiting, or pending case</span></li><li class="arr" aria-hidden="true">→</li><li class="box"><b>One line per case</b><span>and a drafted next step</span></li><li class="arr" aria-hidden="true">→</li><li class="box me"><b>My approval card</b><span>approve, edit, redirect, or overrule</span><span class="sr"> (I approve this step or can undo it)</span></li><li class="arr" aria-hidden="true">→</li><li class="box"><b>Write and log</b><span>Salesforce, Jira, or Slack</span></li></ol><p class="legend"><i></i>Where I approve the step or can undo it</p><p class="flow-note">Every time I correct a draft, the case can become a test. A regression suite replays those corrections against new versions of the workflow.</p></div></section>
 
 <section class="g"><h2>The work</h2><div class="tiles story-tiles">
 <div class="tile dark"><h3 style="color:var(--dark-ink)">Before</h3><p style="margin:0">Escalated, waiting-on-engineering, and pending cases were checked by hand against a weekly checklist, and the context for each one lived in three places: the case, the Jira ticket, and the Slack thread.</p></div>
@@ -24,5 +26,6 @@
 </div></section>
 <section class="g"><h2>Next</h2><p class="next">Feed it the nightly call transcripts, so a claim about what was said on a call can be checked before a reply goes out.</p></section>
 <div class="more"><a href="../routing/">Routing that doesn't wait on a person</a><a href="../help-center/">A help center the AI agent can answer from</a></div>
+</main>
 <footer>Aneesh Khan · Atlanta · <a href="https://www.linkedin.com/in/aneesh-khan-1820b6b5/" target="_blank" rel="noopener">Message me on LinkedIn ↗</a> · <a href="https://neeshykha.github.io/portfolio/" target="_blank" rel="noopener">Open-source tools I've built ↗</a></footer>
 </div></body></html>
