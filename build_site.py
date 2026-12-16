@@ -220,9 +220,9 @@ a{color:#000;text-decoration:none}}
 
 # Icons are files at the root (favicon.svg, favicon.ico, apple-touch-icon.png), made by make_icons.py.
 
-# GoatCounter site code ("aneeshkhan" for aneeshkhan.goatcounter.com). Empty means no counter tag.
-# The script is the pinned v5 with GoatCounter's published SRI hash (checked Dec 15, 2026).
-GOATCOUNTER = ""
+# GoatCounter site code: neeshykha.goatcounter.com, created by Aneesh Dec 15, 2026. Empty means no counter tag.
+# The script is the pinned v5 with GoatCounter's published SRI hash (rechecked against the live file Dec 15, 2026).
+GOATCOUNTER = "neeshykha"
 GC_TAG = ('<script data-goatcounter="https://{code}.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" '
           'crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>')
 
@@ -270,7 +270,11 @@ UPDATED = updated()
 # A page change that gets cut short (a second click mid-animation) rejects the transition's promises; this keeps
 # that out of the console. It has to run before the page first renders, so it sits in <head>.
 VT_QUIET = ("<script>for(const n of['pageswap','pagereveal'])addEventListener(n,(e)=>{const v=e.viewTransition;"
-            "if(v)for(const k of['ready','finished','updateCallbackDone'])v[k].catch(()=>{})})</script>")
+            "if(v)for(const k of['ready','finished','updateCallbackDone'])v[k].catch(()=>{})});"
+            # Chrome sometimes skips a transition before the handler above can attach ("Page already revealed");
+            # only that skipped-transition error is silenced
+            "addEventListener('unhandledrejection',(e)=>{const r=e.reason;"
+            "if(r&&r.name==='InvalidStateError'&&/Transition was aborted/.test(r.message))e.preventDefault()})</script>")
 
 # Chrome and Edge fetch a same-site page when the pointer rests on its link. Prefetch only, so nothing renders
 # or counts a visit until someone actually opens the page.
